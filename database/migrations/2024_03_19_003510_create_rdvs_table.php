@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('objet');
             $table->date('date');
             $table->text('commentaire');
-            $table->boolean('deja');
+            $table->boolean('deja')->default(0);
             $table->timestamps();
         });
     }

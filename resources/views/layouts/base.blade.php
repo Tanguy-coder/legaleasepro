@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>LegalEasePro::@yield('title')</title>
+    <title>LEGALEASEPRO::@yield('title')</title>
     <!-- Bootstrap CSS -->
 <link rel="stylesheet" href="{{asset('css/bootstrap.min.css')}}">
     <link rel="stylesheet" href="{{asset('css/select2-bootstrap-5-theme.min.css')}}">
@@ -114,6 +114,35 @@
 
             <!-- ### $App Screen Content ### -->
             <main class='main-content bgc-grey-100'>
+                @if (session('delete'))
+                <div class="alert alert-danger alert-dismissible fade show mt-1 text-center " role="alert">
+                    <i class="me-2 fa fa-trash c-red-900"></i>{{ session('delete') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                @endif
+
+                @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show mt-1 text-center " role="alert"">
+                                                    <i class=" me-2 fa fa-check c-green-800"></i>
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                @endif
+                @if (session('update'))
+                <div class="alert alert-info alert-dismissible fade show mt-1 text-center" role="alert"">
+                                                    <i class=" me-2 fa fa-info c-blue-800"></i>
+                    {{ session('update') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                @endif
+
+                @if (session('warning'))
+                <div class="alert alert-warning alert-dismissible fade show mt-1" role="alert"">
+                                                                        <i class=" me-2 fa fa-check c-green-800"></i>
+                    {{ session('warning') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+                @endif
                 @yield('content')
             </main>
 

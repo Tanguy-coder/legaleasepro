@@ -9,22 +9,25 @@ Nouveau client
     <div class="bgc-white p-20 bd">
         <h6 class="c-grey-900">Nouveau client</h6>
         <div class="mT-30">
-            <form>
+            <form method="Post" action="{{ route('clients.store') }}" enctype="multipart/form-data">
+                @csrf
                 <div class="row">
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="nom">Nom</label>
-                        <input type="text" class="form-control" name="nom" id="nom" placeholder="Nom">
+                        <input type="text" class="form-control" required name="nom" id="nom" placeholder="Nom">
                     </div>
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="prenom">Prénoms</label>
-                        <input type="text" class="form-control" name="prenom" id="prenom" placeholder="prenom">
+                        <input type="text" class="form-control" required name="prenom" id="prenom" placeholder="prenom">
                     </div>
 
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="inputState">Nationalité</label>
-                        <select id="nationalite" class="form-control" name="nationalite">
-                            <option selected>Choose...</option>
-                            <option>...</option>
+                        <select id="nationalite" class="form-control" required name="nationalite">
+                            <option selected></option>
+                            @foreach ($datas as $nationalite)
+                                <option value="{{ $nationalite->id }}">{{ $nationalite->nom }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -55,7 +58,7 @@ Nouveau client
 
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="url_carte">Copie carte/passport</label>
-                        <input type="text" class="form-control" name="url_carte" id="url_carte" placeholder="url_carte">
+                        <input type="file" class="form-control" name="file" id="url_carte" placeholder="url_carte">
                     </div>
                 </div>
 

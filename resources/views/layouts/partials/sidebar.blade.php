@@ -49,7 +49,7 @@
             </a>
             <ul class="dropdown-menu">
                <li class="nav-item">
-                    <a class='sidebar-link' href="/client/create">
+                    <a class='sidebar-link' href="/clients/create">
 
                         <span class="title">Nouveau client</span>
                     </a>

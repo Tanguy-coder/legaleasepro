@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('contact')->nullable();
             $table->string('profession')->nullable();
             $table->string('adresse')->nullable();
-            $table->integer('numCarte')->nullable();
+            $table->string('numCarte')->nullable();
             $table->string('email')->nullable();
             $table->string('urlCarte')->nullable();
             $table->timestamps();

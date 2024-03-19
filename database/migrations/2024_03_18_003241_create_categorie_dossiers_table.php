@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('categorie_dossiers', function (Blueprint $table) {
             $table->id();
             $table->string('libelle');
-            $table->interger('duree_conservation');
+            $table->integer('duree_conservation');
             $table->timestamps();
         });
     }

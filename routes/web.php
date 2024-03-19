@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RdvController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,17 +16,12 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', function () {
-    return view('layouts.base');
-});
+Route::get('/', [HomeController::class,'index']);
 
-Route::get('/client/create', function () {
-    return view('pages.clients.create');
-});
+Route::resource('clients', ClientController::class,)->except(['delete']);
+Route::resource('rdvs', RdvController::class,)->except(['delete','create']);
 
-Route::get('/clients', function () {
-    return view('pages.clients.index');
-});
+Route::get('/rdv/{client}/create', [RdvController::class, 'create'])->name('rdv.create');
 
 Route::get('/calendrier', function () {
     return view('pages.agenda.calendrier');
