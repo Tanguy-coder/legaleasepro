@@ -83,7 +83,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="/rdvs">
 
                         <span class="title">Rendez-vous</span>
                     </a>

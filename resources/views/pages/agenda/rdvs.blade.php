@@ -10,15 +10,15 @@
         <div class="col-md-12">
             <div class="bgc-white bd bdrs-3 p-20 mB-20">
                 <h4 class="c-grey-900 mB-20 text-center">Rendez-vous programmés</h4>
-                <table id="example" class="table table-striped table-bordered" cellspacing="0" width="100%">
-                    <thead>
+                <table id="example" class="table table-striped" style="width:100%">
+                    <thead class="table-dark">
                         <tr>
-                            <th>Client</th>
-                            <th>Membre</th>
-                            <th>Objet</th>
-                            <th>Date</th>
-                            <th>Commentaire</th>
-                            <th>Action</th>
+                            <th scope="col">Client</th>
+                            <th scope="col">Membre</th>
+                            <th scope="col">Objet</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Commentaire</th>
+                            <th scope="col">Action</th>
                         </tr>
                     </thead>
 
@@ -31,9 +31,9 @@
                             <td>{{ $rdv->date }}</td>
                             <td>{{ $rdv->commentaire }}</td>
                             <td>
-                                <a href="" title="Voire" class="btn btn-light btn-lg"> <i
+                                <a href="" title="Voire" class="btn btn-light btn-sm"> <i
                                         class="c-green-900 ti-eye"></i> </a>
-                                <a href="" title="Éditer" class="btn btn-light btn-lg"> <i
+                                <a href="" title="Éditer" class="btn btn-light btn-sm"> <i
                                         class="c-blue-900 ti-pencil"></i> </a>
                             </td>
                         </tr>
