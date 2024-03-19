@@ -14,7 +14,7 @@ return new class extends Migration
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
-            $table->strign('designation');
+            $table->string('designation');
             $table->foreignIdFor(Dossier::class);
             $table->timestamps();
         });

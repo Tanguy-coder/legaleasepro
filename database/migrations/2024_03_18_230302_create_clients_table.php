@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Nationalite;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -15,13 +16,13 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom');
-            $table->string('nationalite');
-            $table->string('contact');
-            $table->string('profession');
-            $table->string('adresse');
-            $table->integer('numCarte');
-            $table->string('email');
-            $table->string('urlCarte');
+            $table->foreignIdFor(Nationalite::class);
+            $table->string('contact')->nullable();
+            $table->string('profession')->nullable();
+            $table->string('adresse')->nullable();
+            $table->integer('numCarte')->nullable();
+            $table->string('email')->nullable();
+            $table->string('urlCarte')->nullable();
             $table->timestamps();
         });
     }

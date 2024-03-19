@@ -16,3 +16,17 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('layouts.base');
 });
+
+Route::get('/client/create', function () {
+    return view('pages.clients.create');
+});
+
+Route::get('/clients', function () {
+    return view('pages.clients.index');
+});
+
+Route::get('/calendrier', function () {
+    return view('pages.agenda.calendrier');
+});
+
+// Route::resource('user', UserController::class);

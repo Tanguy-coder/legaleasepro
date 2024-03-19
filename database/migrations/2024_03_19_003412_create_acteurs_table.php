@@ -15,13 +15,13 @@ return new class extends Migration
             $table->id();
             $table->string('nom');
             $table->string('prenom');
-            $table->string('nationalite');
-            $table->string('telephone');
-            $table->string('profession');
-            $table->string('adresse');
-            $table->integer('numCarte');
-            $table->string('email');
-            $table->string('urlCarte');
+            $table->string('nationalite')->nullable();
+            $table->string('telephone')->nullable();
+            $table->string('profession')->nullable();
+            $table->string('adresse')->nullable();
+            $table->integer('numCarte')->nullable();
+            $table->string('email')->nullable();
+            $table->string('urlCarte')->nullable();
             $table->timestamps();
         });
     }
