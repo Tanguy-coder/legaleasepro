@@ -31,9 +31,9 @@ Liste des clients
                             <td>{{ $client->profession }}</td>
                             <td>{{ $client->numCarte }}</td>
                             <td>
-                                <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                <a href="{{ route('clients.show',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
                                     data-bs-placement="bottom" data-bs-title="Voire"><i class="link-icon fa fa-eye-slash text-success"></i></a>
-                                <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                <a href="{{ route('clients.edit',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
                                     data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-pencil text-primary"></i></a>
                                 <a href="{{ route('rdv.create',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
                                     data-bs-title="RDV"><i class="link-icon fa fa-folder text-warning"></i></a>

@@ -10,4 +10,7 @@ class Client extends Model
     use HasFactory;
 
     protected $guarded = ['id'];
+    public function nationalite(){
+        return $this->belongsTo(Nationalite::class);
+    }
 }
