@@ -9,7 +9,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="bgc-white bd bdrs-3 p-20 mB-20">
-                <h4 class="c-grey-900 mB-20 text-center">Rendez-vous programmés</h4>
+                <h4 class="c-grey-900 mB-20">Rendez-vous programmés</h4>
                 <table id="example" class="table table-striped" style="width:100%">
                     <thead class="table-dark">
                         <tr>
@@ -30,11 +30,9 @@
                             <td>{{ $rdv->objet }}</td>
                             <td>{{ $rdv->date }}</td>
                             <td>{{ $rdv->commentaire }}</td>
-                            <td>
-                                <a href="" title="Voire" class="btn btn-light btn-sm"> <i
-                                        class="c-green-900 ti-eye"></i> </a>
-                                <a href="" title="Éditer" class="btn btn-light btn-sm"> <i
-                                        class="c-blue-900 ti-pencil"></i> </a>
+                            <td class="d-flex justify-content-center align-items-center">
+                                <a href="" class="btn btn-info btn-sm me-1" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-edit"></i></a>
                             </td>
                         </tr>
                         @endforeach

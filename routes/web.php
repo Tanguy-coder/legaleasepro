@@ -19,6 +19,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class,'index']);
 
 Route::resource('clients', ClientController::class,)->except(['delete']);
+Route::get('/client/{client}/dowload',[ClientController::class,'download'])->name('clients.download');
+
+// Route pour les RDV
 Route::resource('rdvs', RdvController::class,)->except(['delete','create']);
 
 Route::get('/rdv/{client}/create', [RdvController::class, 'create'])->name('rdv.create');

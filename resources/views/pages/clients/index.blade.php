@@ -31,11 +31,14 @@ Liste des clients
                             <td>{{ $client->profession }}</td>
                             <td>{{ $client->numCarte }}</td>
                             <td>
-                                <a href="" title="Voire" class="btn btn-light btn-sm"> <i class="c-green-900 ti-eye"></i> </a>
-                                <a href="" title="Éditer" class="btn btn-light btn-sm"> <i class="c-blue-900 ti-pencil"></i> </a>
-                                <a href="{{ route('rdv.create',$client->id) }}" title="Fixer un rendez vous" class="btn btn-light btn-sm"> <i class="c-purple-900 ti-calendar"></i>
-                                </a>
-                                <a href="" title="Créer un dossier" class="btn btn-light btn-sm"> <i class="c-orange-900 ti-folder"></i> </a>
+                                <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-title="Voire"><i class="link-icon fa fa-eye-slash text-success"></i></a>
+                                <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-pencil text-primary"></i></a>
+                                <a href="{{ route('rdv.create',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                    data-bs-title="RDV"><i class="link-icon fa fa-folder text-warning"></i></a>
+                                    <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                        data-bs-placement="bottom" data-bs-title="Entretin"><i class="link-icon fa fa-life-bouy text-info"></i></a>
                             </td>
                         </tr>
                         @endforeach

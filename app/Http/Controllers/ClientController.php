@@ -89,6 +89,11 @@ class ClientController extends Controller
         //
     }
 
+    public function download(Client $client)
+    {
+
+    }
+
     /**
      * Remove the specified resource from storage.
      */
