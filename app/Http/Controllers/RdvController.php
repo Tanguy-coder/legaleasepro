@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Client;
-use App\Models\Rdvs;
+use App\Models\Rdv;
 use Illuminate\Http\Request;
 
 class RdvController extends Controller
@@ -13,7 +13,7 @@ class RdvController extends Controller
      */
     public function index()
     {
-        $rdvs = Rdvs::orderBy('date', 'DESC')->get();
+        $rdvs = Rdv::orderBy('date', 'DESC')->get();
 
         return view('pages.agenda.rdvs', compact('rdvs'));
     }
@@ -32,7 +32,7 @@ class RdvController extends Controller
     public function store(Request $request)
     {
         // dd($request->all());
-        Rdvs::create([
+        Rdv::create([
             "date" => $request->date,
             "user_id" => 1,//auth()->user()->id,
             "objet" => $request->objet,
@@ -70,8 +70,11 @@ class RdvController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Rdv $rdv)
     {
-        //
+        dd('ok');
+        $rdv->delete();
+
+        return redirect()->route('rdvs.index')->wwith('delete', 'Rendez-vous annulé avec succès');
     }
 }

@@ -23,7 +23,7 @@
                     </thead>
 
                     <tbody>
-                        @foreach ($rdvs as $rdv)
+                        @foreach ($rdvs as  $rdv)
                         <tr>
                             <td>{{ $rdv->client->nom .' '.$rdv->client->nom}}</td>
                             <td>{{ $rdv->user_id }}</td>
@@ -31,8 +31,15 @@
                             <td>{{ $rdv->date }}</td>
                             <td>{{ $rdv->commentaire }}</td>
                             <td class="d-flex justify-content-center align-items-center">
-                                <a href="" class="btn btn-info btn-sm me-1" data-bs-toggle="tooltip"
-                                    data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-edit"></i></a>
+                                <a href="{{ route('audience.create',[$rdv->client->id,$rdv->id]) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-title="Entretien"><i class="fa fa-gavel text-primary" aria-hidden="true"></i></a>
+
+                                    <form action="{{ route('rdvs.destroy',$rdv->client->id) }}" method="post">
+                                        @method('DELETE')
+                                        @csrf
+                                        <button class="btn btn-light btn-sm ms-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                            data-bs-title="Supprimer"><i class="fa fa-trash text-danger"></i></button>
+                                    </form>
                             </td>
                         </tr>
                         @endforeach

@@ -9,16 +9,22 @@ Nouveau client
     <div class="bgc-white p-20 bd">
         <h6 class="c-grey-900">Nouveau client</h6>
         <div class="mT-30">
-            <form method="Post" action="{{ route('clients.store') }}" enctype="multipart/form-data">
+            <form method="Post" action="{{ route('clients.store') }}" enctype="multipart/form-data" id="needs-validation" novalidate>
                 @csrf
                 <div class="row">
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="nom">Nom</label>
                         <input type="text" class="form-control" required name="nom" id="nom" placeholder="Nom">
+                        <div class="invalid-feedback">
+                            veuillez renseigner le nom
+                        </div>
                     </div>
                     <div class="mb-3 col-md-4">
                         <label class="form-label" for="prenom">Prénoms</label>
                         <input type="text" class="form-control" required name="prenom" id="prenom" placeholder="prenom">
+                        <div class="invalid-feedback">
+                            veuillez renseigner le prénom
+                        </div>
                     </div>
 
                     <div class="mb-3 col-md-4">

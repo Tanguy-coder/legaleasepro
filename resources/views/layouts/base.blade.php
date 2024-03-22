@@ -12,11 +12,10 @@
     <link rel="stylesheet" href="{{ asset('css/dataTables.bootstrap5.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/MaterialDesign-Webfont/7.4.47/css/materialdesignicons.min.css"
-        integrity="sha512-/k658G6UsCvbkGRB3vPXpsPHgWeduJwiWGPCGS14IQw3xpr63AEMdA8nMYG2gmYkXitQxDTn6iiK/2fD4T87qA=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <style>
+
+    @yield('extra-css')
+
+    {{-- <style>
         #loader {
             transition: all 0.3s ease-in-out;
             opacity: 1;
@@ -68,7 +67,7 @@
                 opacity: 0;
             }
         }
-    </style>
+    </style> --}}
 </head>
 
 <body class="app animated fadeInUp">
@@ -92,14 +91,14 @@
         <div class="spinner"></div>
     </div> --}}
 
-    <script>
+    {{-- <script>
         window.addEventListener('load', function load() {
             const loader = document.getElementById('loader');
             setTimeout(function() {
                 loader.classList.add('fadeOut');
             }, 300);
         });
-    </script>
+    </script> --}}
 
     <!-- @App Content -->
     <!-- =================================================== -->
@@ -193,6 +192,26 @@
             placeholder: $(this).data('placeholder'),
         });
     </script>
+
+    <script>
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+        (function() {
+        'use strict';
+
+        window.addEventListener('load', function() {
+            var form = document.getElementById('needs-validation');
+            form.addEventListener('submit', function(event) {
+            if (form.checkValidity() === false) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+            }, false);
+        }, false);
+        })();
+    </script>
+
+    @yield('extra-js')
 </body>
 
 </html>

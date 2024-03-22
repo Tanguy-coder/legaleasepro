@@ -35,10 +35,10 @@ Liste des clients
                                     data-bs-placement="bottom" data-bs-title="Voire"><i class="link-icon fa fa-eye-slash text-success"></i></a>
                                 <a href="{{ route('clients.edit',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
                                     data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-pencil text-primary"></i></a>
-                                <a href="{{ route('rdv.create',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                    data-bs-title="RDV"><i class="link-icon fa fa-folder text-warning"></i></a>
-                                    <a href="" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
-                                        data-bs-placement="bottom" data-bs-title="Entretin"><i class="link-icon fa fa-life-bouy text-info"></i></a>
+                                <a href="{{ route('rdv.create',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
+                                    data-bs-placement="bottom" data-bs-title="RDV"><i class="link-icon fa fa-calendar text-info"></i></a>
+                                <a href="{{ route('dossiers.create',$client->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                    data-bs-title="Dossier"><i class="link-icon fa fa-folder text-warning"></i></a>
                             </td>
                         </tr>
                         @endforeach

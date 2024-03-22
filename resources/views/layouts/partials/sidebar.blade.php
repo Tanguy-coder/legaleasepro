@@ -65,9 +65,9 @@
         </li>
 
         <li class="nav-item dropdown">
-            <a class="dropdown-toggle" href="javascript:void(0);">
+            <a class="dropdown-toggle dro" href="javascript:void(0);">
                 <span class="icon-holder">
-                    <i class="c-blue-900 ti-calendar"></i>
+                    <i class="c-blue-500 ti-calendar"></i>
                 </span>
                 <span class="title">Agenda</span>
                 <span class="arrow">
@@ -90,7 +90,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="{{ route('audiences.index') }}">
 
                         <span class="title">Entretiens</span>
                     </a>
