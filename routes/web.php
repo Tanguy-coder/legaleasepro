@@ -47,10 +47,9 @@ Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dos
 Route::post('/documents/store', [DocumentController::class, 'store'])->name('documents.store');
 Route::get('/documents/{document}', [DocumentController::class, 'index'])->name('documents');
 Route::get('/document/{version}/dowload',[DocumentController::class,'download'])->name('documents.download');
+Route::get('/document/recherche', [DocumentController::class, 'recherche'])->name('documents.recherche');
+
 Route::post('version/create', [VersionController::class, 'create'])->name('versions.create');
-
-
-
 
 
 Route::get('/calendrier', function () {

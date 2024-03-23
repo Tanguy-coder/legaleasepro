@@ -60,6 +60,10 @@ class DocumentController extends Controller
     {
         $filePath = public_path('storage/'.$version->repertoire.'/'.$version->file_name);
         return response()->download($filePath);
-        // return Storage::download($filePath);
+    }
+
+      public function recherche(){
+        $data=Document::all();
+        return view("pages.documents.recherche",compact('data'));
     }
 }

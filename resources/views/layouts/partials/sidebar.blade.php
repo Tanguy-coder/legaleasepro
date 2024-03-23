@@ -142,7 +142,7 @@
             </a>
             <ul class="dropdown-menu">
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="{{ route('documents.recherche') }}">
                         <span class="title">Recherche</span>
                     </a>
                 </li>
