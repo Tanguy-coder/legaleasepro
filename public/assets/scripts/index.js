@@ -2,7 +2,7 @@
 // import bootstrap from 'bootstrap';
 
 // import '../styles/index.scss';
-import './fullcalendar';
+// import './fullcalendar';
 import './masonry';
 // import './charts';
 import './popover';

@@ -4,188 +4,205 @@
 Calendrier
 @endsection
 
+@section('extra-css')
+    <link rel="stylesheet" href="{{ asset('css/fullcalendar/fullcalendar.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/fullcalendar/fullcalendar.print.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/iCheck/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/toastr/toastr.min.css') }}">
+@endsection
+
 @section('content')
 <div id='mainContent'>
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-md-4">
-                <div class="bdrs-3 ov-h bgc-white bd">
-                    <div class="bgc-deep-purple-500 ta-c p-30">
-                        <h1 class="fw-300 mB-5 lh-1 c-white">01<span class="fsz-def">st</span></h1>
-                        <h3 class="c-white">Monday</h3>
-                    </div>
-                    <div class="pos-r">
-                        <button type="button"
-                            class="mT-nv-50 pos-a r-10 t-2 btn cur-p bdrs-50p p-0 w-3r h-3r btn-warning">
-                            <i class="ti-plus"></i>
-                        </button>
-                        <ul class="m-0 p-0 mT-20">
-                            <li class="bdB peers ai-c jc-sb fxw-nw">
-                                <a class="td-n p-20 peers fxw-nw me-20 peer-greed c-grey-900" href="javascript:void(0);"
-                                    data-bs-toggle="modal" data-bs-target="#calendar-edit">
-                                    <div class="peer mR-15">
-                                        <i class="fa fa-fw fa-clock-o c-red-500"></i>
-                                    </div>
-                                    <div class="peer">
-                                        <span class="fw-600">All Day Event</span>
-                                        <div class="c-grey-600">
-                                            <span class="c-grey-700">Nov 01 - </span>
-                                            <i>Website Development</i>
-                                        </div>
-                                    </div>
-                                </a>
-                                <div class="peers mR-15">
-                                    <div class="peer">
-                                        <a href="" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-pencil"></i>
-                                        </a>
-                                    </div>
-                                    <div class="peer">
-                                        <a href="" class="td-n c-red-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-trash"></i>
-                                        </a>
-                                    </div>
-                                </div>
+    <div class="row animated fadeInDown">
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Draggable Events</h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-user">
+                            <li><a href="#">Config option 1</a>
                             </li>
-                            <li class="bdB peers ai-c jc-sb fxw-nw">
-                                <a class="td-n p-20 peers fxw-nw me-20 peer-greed c-grey-900" href="javascript:void(0);"
-                                    data-bs-toggle="modal" data-bs-target="#calendar-edit">
-                                    <div class="peer mR-15">
-                                        <i class="fa fa-fw fa-clock-o c-blue-500"></i>
-                                    </div>
-                                    <div class="peer">
-                                        <span class="fw-600">All Day Event</span>
-                                        <div class="c-grey-600">
-                                            <span class="c-grey-700">Nov 01 - </span>
-                                            <i>Website Development</i>
-                                        </div>
-                                    </div>
-                                </a>
-                                <div class="peers mR-15">
-                                    <div class="peer">
-                                        <a href="" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-pencil"></i>
-                                        </a>
-                                    </div>
-                                    <div class="peer">
-                                        <a href="" class="td-n c-red-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-trash"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="bdB peers ai-c jc-sb fxw-nw">
-                                <a class="td-n p-20 peers fxw-nw mR-20 peer-greed c-grey-900" href="javascript:void(0);"
-                                    data-bs-toggle="modal" data-bs-target="#calendar-edit">
-                                    <div class="peer mR-15">
-                                        <i class="fa fa-fw fa-clock-o c-indigo-500"></i>
-                                    </div>
-                                    <div class="peer">
-                                        <span class="fw-600">All Day Event</span>
-                                        <div class="c-grey-600">
-                                            <span class="c-grey-700">Nov 01 - </span>
-                                            <i>Website Development</i>
-                                        </div>
-                                    </div>
-                                </a>
-                                <div class="peers mR-15">
-                                    <div class="peer">
-                                        <a href="" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-pencil"></i>
-                                        </a>
-                                    </div>
-                                    <div class="peer">
-                                        <a href="" class="td-n c-red-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-trash"></i>
-                                        </a>
-                                    </div>
-                                </div>
-                            </li>
-                            <li class="bdB peers ai-c jc-sb fxw-nw">
-                                <a class="td-n p-20 peers fxw-nw mR-20 peer-greed c-grey-900" href="javascript:void(0);"
-                                    data-bs-toggle="modal" data-bs-target="#calendar-edit">
-                                    <div class="peer mR-15">
-                                        <i class="fa fa-fw fa-clock-o c-green-500"></i>
-                                    </div>
-                                    <div class="peer">
-                                        <span class="fw-600">All Day Event</span>
-                                        <div class="c-grey-600">
-                                            <span class="c-grey-700">Nov 01 - </span>
-                                            <i>Website Development</i>
-                                        </div>
-                                    </div>
-                                </a>
-                                <div class="peers mR-15">
-                                    <div class="peer">
-                                        <a href="" class="td-n c-deep-purple-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-pencil"></i>
-                                        </a>
-                                    </div>
-                                    <div class="peer">
-                                        <a href="" class="td-n c-red-500 cH-blue-500 fsz-md p-5">
-                                            <i class="ti-trash"></i>
-                                        </a>
-                                    </div>
-                                </div>
+                            <li><a href="#">Config option 2</a>
                             </li>
                         </ul>
+                        <a class="close-link">
+                            <i class="fa fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div id='external-events'>
+                        <p>Drag a event and drop into callendar.</p>
+                        <div class='external-event navy-bg'>Go to shop and buy some products.</div>
+                        <div class='external-event navy-bg'>Check the new CI from Corporation.</div>
+                        <div class='external-event navy-bg'>Send documents to John.</div>
+                        <div class='external-event navy-bg'>Phone to Sandra.</div>
+                        <div class='external-event navy-bg'>Chat with Michael.</div>
+                        <p class="m-t">
+                            <input type='checkbox' id='drop-remove' class="i-checks" checked /> <label
+                                for='drop-remove'>remove after drop</label>
+                        </p>
                     </div>
                 </div>
             </div>
-            <div class="col-md-8">
-                <div id='calendar'></div>
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                    <h2>FullCalendar</h2> is a jQuery plugin that provides a full-sized, drag & drop calendar like the one
+                    below. It uses AJAX to fetch events on-the-fly for each month and is
+                    easily configured to use your own feed format (an extension is provided for Google Calendar).
+                    <p>
+                        <a href="http://arshaw.com/fullcalendar/" target="_blank">FullCalendar documentation</a>
+                    </p>
+                </div>
             </div>
         </div>
-        <div class="modal fade" id="calendar-edit">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <div class="bd p-15">
-                        <h5 class="m-0">Add Event</h5>
+        <div class="col-lg-9">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5>Striped Table </h5>
+                    <div class="ibox-tools">
+                        <a class="collapse-link">
+                            <i class="fa fa-chevron-up"></i>
+                        </a>
+                        <a class="dropdown-toggle" data-toggle="dropdown" href="#">
+                            <i class="fa fa-wrench"></i>
+                        </a>
+                        <ul class="dropdown-menu dropdown-user">
+                            <li><a href="#">Config option 1</a>
+                            </li>
+                            <li><a href="#">Config option 2</a>
+                            </li>
+                        </ul>
+                        <a class="close-link">
+                            <i class="fa fa-times"></i>
+                        </a>
                     </div>
-                    <div class="modal-body">
-                        <form>
-                            <div class="mb-3">
-                                <label class="form-label fw-500">Event title</label>
-                                <input class="form-control bdc-grey-200">
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label class="fw-500 form-label">Start</label>
-                                    <div class="timepicker-input input-icon mb-3">
-                                        <div class="input-group">
-                                            <div class="input-group-text bgc-white bd bdwR-0">
-                                                <i class="ti-calendar"></i>
-                                            </div>
-                                            <input type="text" class="form-control bdc-grey-200 start-date"
-                                                placeholder="Datepicker" data-provide="datepicker">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="fw-500 form-label">End</label>
-                                    <div class="timepicker-input input-icon mb-3">
-                                        <div class="input-group">
-                                            <div class="input-group-text bgc-white bd bdwR-0">
-                                                <i class="ti-calendar"></i>
-                                            </div>
-                                            <input type="text" class="form-control bdc-grey-200 end-date"
-                                                placeholder="Datepicker" data-provide="datepicker">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <label class="fw-500 form-label">Event title</label>
-                                <textarea class="form-control bdc-grey-200" rows='5'></textarea>
-                            </div>
-                            <div class="text-end">
-                                <button class="btn btn-primary cur-p btn-color" data-dismiss="modal">Done</button>
-                            </div>
-                        </form>
-                    </div>
+                </div>
+                <div class="ibox-content">
+                    <div id="calendar"></div>
                 </div>
             </div>
         </div>
     </div>
 </div>
+@endsection
+
+@section('extra-js')
+<script src="{{ asset('js/fullcalendar/moment.min.js') }}"></script>
+<script src="{{ asset('js/fullcalendar/fullcalendar.min.js') }}"></script>
+<script src="{{ asset('js/metisMenu/jquery.metisMenu.js') }}"></script>
+<script src="{{ asset('js/slimscroll/jquery.slimscroll.js') }}"></script>
+<script src="{{ asset('js/inspinia.js') }}"></script>
+
+<script>
+    $(document).ready(function() {
+
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green'
+            });
+
+        /* initialize the external events
+         -----------------------------------------------------------------*/
+
+
+        $('#external-events div.external-event').each(function() {
+
+            // store data so the calendar knows to render an event upon drop
+            $(this).data('event', {
+                title: $.trim($(this).text()), // use the element's text as the event title
+                stick: true // maintain when user navigates (see docs on the renderEvent method)
+            });
+
+            // make the event draggable using jQuery UI
+            $(this).draggable({
+                zIndex: 1111999,
+                revert: true,      // will cause the event to go back to its
+                revertDuration: 0  //  original position after the drag
+            });
+
+        });
+
+
+        /* initialize the calendar
+         -----------------------------------------------------------------*/
+        var date = new Date();
+        var d = date.getDate();
+        var m = date.getMonth();
+        var y = date.getFullYear();
+
+        $('#calendar').fullCalendar({
+            header: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'month,agendaWeek,agendaDay'
+            },
+            editable: true,
+            droppable: true, // this allows things to be dropped onto the calendar
+            drop: function() {
+                // is the "remove after drop" checkbox checked?
+                if ($('#drop-remove').is(':checked')) {
+                    // if so, remove the element from the "Draggable Events" list
+                    $(this).remove();
+                }
+            },
+            events: [
+                {
+                    title: 'All Day Event',
+                    start: new Date(y, m, 1)
+                },
+                {
+                    title: 'Long Event',
+                    start: new Date(y, m, d-5),
+                    end: new Date(y, m, d-2)
+                },
+                {
+                    id: 999,
+                    title: 'Repeating Event',
+                    start: new Date(y, m, d-3, 16, 0),
+                    allDay: false
+                },
+                {
+                    id: 999,
+                    title: 'Repeating Event',
+                    start: new Date(y, m, d+4, 16, 0),
+                    allDay: false
+                },
+                {
+                    title: 'Meeting',
+                    start: new Date(y, m, d, 10, 30),
+                    allDay: false
+                },
+                {
+                    title: 'Lunch',
+                    start: new Date(y, m, d, 12, 0),
+                    end: new Date(y, m, d, 14, 0),
+                    allDay: false
+                },
+                {
+                    title: 'Birthday Party',
+                    start: new Date(y, m, d+1, 19, 0),
+                    end: new Date(y, m, d+1, 22, 30),
+                    allDay: false
+                },
+                {
+                    title: 'Click for Google',
+                    start: new Date(y, m, 28),
+                    end: new Date(y, m, 29),
+                    url: 'http://google.com/'
+                }
+            ]
+        });
+
+
+    });
+
+</script>
 @endsection

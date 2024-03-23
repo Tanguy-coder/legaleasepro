@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="{{ asset('css/dataTables.bootstrap5.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+
 
     @yield('extra-css')
 
@@ -176,12 +178,12 @@
     $(document).ready(function() {
     var table = $('#example').DataTable( {
     lengthChange: false,
-    buttons: [ 'copy', 'excel', 'pdf', 'colvis' ]
+    buttons: [ 'copy', 'excel','csv', 'pdf', 'colvis', ]
     } );
 
-            table.buttons().container()
-                .appendTo('#example_wrapper .col-md-6:eq(0)');
-        });
+    table.buttons().container()
+            .appendTo('#example_wrapper .col-md-6:eq(0)');
+    });
     </script>
 
 
@@ -191,24 +193,6 @@
             width: $(this).data('width') ? $(this).data('width') : $(this).hasClass('w-100') ? '100%' : 'style',
             placeholder: $(this).data('placeholder'),
         });
-    </script>
-
-    <script>
-        // Example starter JavaScript for disabling form submissions if there are invalid fields
-        (function() {
-        'use strict';
-
-        window.addEventListener('load', function() {
-            var form = document.getElementById('needs-validation');
-            form.addEventListener('submit', function(event) {
-            if (form.checkValidity() === false) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-            form.classList.add('was-validated');
-            }, false);
-        }, false);
-        })();
     </script>
 
     @yield('extra-js')

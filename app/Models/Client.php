@@ -19,4 +19,9 @@ class Client extends Model
     {
         return $this->hasMany(Audience::class);
     }
+
+    public function dossiers() : HasMany
+    {
+        return $this->hasMany(Dossier::class);
+    }
 }

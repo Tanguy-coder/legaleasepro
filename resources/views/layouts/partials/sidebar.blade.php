@@ -111,7 +111,7 @@
             </a>
             <ul class="dropdown-menu">
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="{{ route('dossiers') }}">
                         <span class="title">Voir les dossiers</span>
                     </a>
                 </li>

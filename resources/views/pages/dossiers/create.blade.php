@@ -13,13 +13,13 @@ Nouvel entretien
     <div class="bgc-white p-20 bd">
         <h6 class="c-grey-900">Créer le dossier de M/Mme : {{ $client->nom }} {{ $client->prenom }}</h6>
         <div class="mT-30">
-            <form method="Post" action="{{ route('audience.store') }}" enctype="multipart/form-data"
+            <form method="Post" action="{{ route('dossiers.store') }}" enctype="multipart/form-data"
                 id="needs-validation" novalidate>
                 @csrf
                 <div class="row">
                     <div class="mb-3 col-md-6">
                         <label class="form-label" for="date">Catégorie Dossier</label>
-                       <select id="nationalite" class="form-control" required name="nationalite">
+                       <select id="categorie_id" class="form-control" required name="categorie_id">
                             <option selected></option>
                             @foreach ($datas as $categorie)
                             <option value="{{ $categorie->id }}">{{ $categorie->libelle }}</option>
@@ -55,11 +55,7 @@ Nouvel entretien
                     </div>
                 </div>
 
-                <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">
-                    <path fill="#FFA000" d="M40,12H22l-4-4H8c-2.2,0-4,1.8-4,4v8h40v-4C44,13.8,42.2,12,40,12z"></path>
-                    <path fill="#FFCA28" d="M40,12H8c-2.2,0-4,1.8-4,4v20c0,2.2,1.8,4,4,4h32c2.2,0,4-1.8,4-4V16C44,13.8,42.2,12,40,12z">
-                    </path>
-                </svg>
+
 
                 <button type="submit" class="btn btn-primary btn-color float-end"> <i class=" ti-save"></i>
                     Enrégistrer</button>
@@ -78,5 +74,23 @@ Nouvel entretien
     var editor1cfg = {}
 	editor1cfg.toolbar = "basic";
 	var editor1 = new RichTextEditor("#div_editor1", editor1cfg);
+</script>
+
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (function() {
+            'use strict';
+
+            window.addEventListener('load', function() {
+                var form = document.getElementById('needs-validation');
+                form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+                }, false);
+            }, false);
+            })();
 </script>
 @endsection

@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('repertoire');
             $table->string('file_name');
             $table->text('message');
-            $table->text('contenu');
+            $table->text('contenu')->nullable();
             $table->foreignIdFor(Document::class);
             $table->foreignIdFor(User::class);
             $table->timestamps();

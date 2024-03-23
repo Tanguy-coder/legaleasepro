@@ -2,10 +2,12 @@
 
 use App\Http\Controllers\AudienceController;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
 use App\Http\Controllers\EntretienController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RdvController;
+use App\Http\Controllers\VersionController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -35,9 +37,22 @@ Route::get('/rdv/{client}/create', [RdvController::class, 'create'])->name('rdv.
 
 //Route pour les dossiers
 Route::get('/dossier/{client}/create', [DossierController::class, 'create'])->name('dossiers.create');
+Route::post('/dossies/store', [DossierController::class, 'store'])->name('dossiers.store');
+Route::get('/dossiers', [DossierController::class, 'index'])->name('dossiers');
+Route::get('/fetch/dossier/{client_id}', [DossierController::class, 'fetch']);
+Route::get('/client/dossier/search', [DossierController::class, 'search']);
+Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
+
+//Route pour les documents
+Route::post('/documents/store', [DocumentController::class, 'store'])->name('documents.store');
+Route::get('/documents/{document}', [DocumentController::class, 'index'])->name('documents');
+Route::get('/document/{version}/dowload',[DocumentController::class,'download'])->name('documents.download');
+Route::post('version/create', [VersionController::class, 'create'])->name('versions.create');
+
+
+
+
 
 Route::get('/calendrier', function () {
     return view('pages.agenda.calendrier');
 });
-
-// Route::resource('user', UserController::class);
