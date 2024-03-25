@@ -25,8 +25,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HomeController::class,'index']);
 
 Route::resource('/users', UserController::class,);
+Route::resource('/groupes', UserController::class,)->except('destroy');
 
-Route::resource('clients', ClientController::class,)->except(['delete']);
+Route::resource('clients', ClientController::class,)->except(['destroy']);
 Route::get('/client/{client}/dowload',[ClientController::class,'download'])->name('clients.download');
 
 // Route pour les RDV
@@ -58,3 +59,5 @@ Route::post('version/create', [VersionController::class, 'create'])->name('versi
 
 
 Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier');
+
+require __DIR__.'/auth.php';

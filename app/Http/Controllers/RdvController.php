@@ -34,7 +34,7 @@ class RdvController extends Controller
         // dd($request->all());
         Rdv::create([
             "date" => $request->date,
-            "user_id" => 1,//auth()->user()->id,
+            "user_id" => auth()->user()->id,
             "objet" => $request->objet,
             "client_id" => $request->client_id,
             "commentaire" => $request->commentaire,

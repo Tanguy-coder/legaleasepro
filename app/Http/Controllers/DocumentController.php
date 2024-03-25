@@ -45,7 +45,7 @@ class DocumentController extends Controller
                 'repertoire' => 'Documents/' . $filename . '/',
                 'file_name' => $request->designation . '.' . $ext,
                 'message' => "Document d'origine",
-                'user_id' => 1,//Utiliser l'id de user connecté auth()->user()->id
+                'user_id' =>  auth()->user()->id,
                 'document_id' => $document_id
             ]);
         }
