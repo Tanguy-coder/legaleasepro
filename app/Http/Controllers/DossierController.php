@@ -7,7 +7,9 @@ use App\Models\CategorieDossier;
 use App\Models\Client;
 use App\Models\Document;
 use App\Models\Dossier;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DossierController extends Controller
 {
@@ -57,9 +59,10 @@ class DossierController extends Controller
         return view('pages.dossiers.show', compact('dossier', 'client', 'datas','documents'));
     }
 
+
     public function fetch($client_id)
     {
-        $datas = Dossier::where('client_id',$client_id)->orderBy('created_at', 'desc')->get();
+        $datas = Dossier::where('client_id',$client_id)->where('date_archivage',null)->orderBy('created_at', 'desc')->get();
         // dd(DossierResource::collection($datas));
         return response()->json(DossierResource::collection($datas));
     }
@@ -71,4 +74,32 @@ class DossierController extends Controller
 
         return response()->json($clients);
     }
+
+    public function archiver(Dossier $dossier)
+    {
+        // dd($dossier);
+        $dossier->date_archivage = now();
+        $dossier->save();
+
+        return response()->json('ok');
+    }
+
+    public function archives()
+    {
+        // dd('ok');
+        $archives = DB::table('dossiers')
+        ->join('documents', 'documents.dossier_id', '=', 'dossiers.id')
+        ->join('clients', 'dossiers.client_id', '=', 'clients.id')
+        ->join('categorie_dossiers', 'dossiers.categorie_dossier_id', '=', 'categorie_dossiers.id')
+        ->where('dossiers.date_archivage', '<>', null)
+            ->select('documents.designation', 'documents.created_at', 'clients.nom', 'clients.prenom', 'dossiers.description',
+             'categorie_dossiers.libelle', 'duree_conservation',)
+            ->get();
+
+        // dd($archives);
+
+        return view("pages.dossiers.archives",compact('archives'));
+    }
+
+
 }

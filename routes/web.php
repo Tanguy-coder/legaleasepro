@@ -7,6 +7,7 @@ use App\Http\Controllers\DossierController;
 use App\Http\Controllers\EntretienController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RdvController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\VersionController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,8 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class,'index']);
+
+Route::resource('/users', UserController::class,);
 
 Route::resource('clients', ClientController::class,)->except(['delete']);
 Route::get('/client/{client}/dowload',[ClientController::class,'download'])->name('clients.download');
@@ -42,6 +45,8 @@ Route::get('/dossiers', [DossierController::class, 'index'])->name('dossiers');
 Route::get('/fetch/dossier/{client_id}', [DossierController::class, 'fetch']);
 Route::get('/client/dossier/search', [DossierController::class, 'search']);
 Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
+Route::get('/dossiers/{dossier}/archiver', [DossierController::class, 'archiver'])->name('dossiers.archiver');
+Route::get('/archives', [DossierController::class, 'archives'])->name('dossiers.archives');
 
 //Route pour les documents
 Route::post('/documents/store', [DocumentController::class, 'store'])->name('documents.store');
@@ -52,6 +57,4 @@ Route::get('/document/recherche', [DocumentController::class, 'recherche'])->nam
 Route::post('version/create', [VersionController::class, 'create'])->name('versions.create');
 
 
-Route::get('/calendrier', function () {
-    return view('pages.agenda.calendrier');
-});
+Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier');

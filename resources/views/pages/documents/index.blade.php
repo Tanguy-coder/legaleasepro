@@ -5,7 +5,10 @@ Versions
 @endsection
 
 @section('content')
-<div class="col-lg-12 animated bounce">
+<div class="col-lg-12 animated fadeInDown">
+    <div class="card-header">
+        <h6 class="text-center text-primary">Versions du document : {{ $document->designation }}</h6>
+    </div>
     <div class="card-header">
         <button type="button" class="btn btn-danger btn-sm float-end" data-bs-toggle="modal" title="Ajouter une version"
             data-bs-target="#exampleModal">
@@ -13,6 +16,7 @@ Versions
         </button>
     </div>
     <div class="row">
+
         <div class="col-lg-12">
             @foreach ($versions as $document)
             <div class="file-box">

@@ -31,15 +31,20 @@
                             <td>{{ $rdv->date }}</td>
                             <td>{{ $rdv->commentaire }}</td>
                             <td class="d-flex justify-content-center align-items-center">
-                                <a href="{{ route('audience.create',[$rdv->client->id,$rdv->id]) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
-                                    data-bs-placement="bottom" data-bs-title="Entretien"><i class="fa fa-gavel text-primary" aria-hidden="true"></i></a>
+                                @if ($rdv->deja == 0)
+                                <a href="{{ route('audience.create',[$rdv->client->id,$rdv->id]) }}" class="btn btn-light btn-sm me-1"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Entretien"><i class="fa fa-gavel text-primary"
+                                        aria-hidden="true"></i></a>
 
-                                    <form action="{{ route('rdvs.destroy',$rdv->client->id) }}" method="post">
-                                        @method('DELETE')
-                                        @csrf
-                                        <button class="btn btn-light btn-sm ms-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                            data-bs-title="Supprimer"><i class="fa fa-trash text-danger"></i></button>
-                                    </form>
+                                <form action="{{ route('rdvs.destroy',$rdv->id) }}" method="post">
+                                    @method('DELETE')
+                                    @csrf
+                                    <button class="btn btn-light btn-sm ms-1" data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                        data-bs-title="Supprimer"><i class="fa fa-trash text-danger"></i></button>
+                                </form>
+                                @else
+                                Déjà
+                                @endif
                             </td>
                         </tr>
                         @endforeach

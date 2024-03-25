@@ -4,10 +4,6 @@
 Détails du dossier
 @endsection
 
-@section('extra-css')
-<link rel="stylesheet" href="{{ asset('richtexteditor/rte_theme_default.css') }}">
-@endsection
-
 @section('content')
 <div class="full-container">
     <div class="peers fxw-nw pos-r">
@@ -53,23 +49,35 @@ Détails du dossier
 
                     </div>
                 </div>
-                <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated tada">
+                <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown">
                     <div class="card-header">
-                        <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                        <i class="fa fa-upload" aria-hidden="true"></i>
-                        </button>
+                        <h6 class="text-center"> Description du dossier :</h6>
+                        <p class="text-center"> {!! $dossier->description !!}</p>
                     </div>
+                    <div class="card-header">
+                        <h6 class="text-center text-primary">Documents du dossier : {{ $dossier->categorieDossier->libelle }} de {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h6>
+                    </div>
+                    <div class="card-header">
+                        <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Ajouter un document">
+                            <i class="fa fa-upload" aria-hidden="true"></i>
+                        </button>
+
+                        <a href="{{ route('dossiers.archiver',$dossier->id) }}" class="btn btn-danger btn-sm float-start" title="Archiver">
+                            <i class="fa fa-upload" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
                     <div class="row" id="dossiers_liste">
-                        <div class="col-lg-12 animated bounce">
+                        <div class="col-lg-12  mt-5">
                             <div class="row">
                                 <div class="col-lg-12">
                                     @foreach ($documents as $document)
-                                    <div class="file-box">
+                                    <div class="file-box ml-1">
                                         <div class="file">
                                             <a href="{{ route('documents',$document->id) }}" title="Voire les versions">
                                                 <span class="corner"></span>
                                                 <div class="icon">
-                                                    <i class="fa fa-folder"></i>
+                                                    <i class="fa fa-file"></i>
                                                 </div>
                                                 <div class="file-name">
                                                     {{ $document->designation }}
@@ -83,7 +91,6 @@ Détails du dossier
                                     @endforeach
                                 </div>
                             </div>
-                        </div>
                         </div>
                     </div>
 
@@ -215,11 +222,4 @@ Détails du dossier
     });
 </script>
 
-<script src="{{ asset('richtexteditor/rte.js') }}"></script>
-<script src="{{ asset('richtexteditor/all_plugins.js') }}"></script>
-<script>
-    var editor1cfg = {}
-	editor1cfg.toolbar = "basic";
-	var editor1 = new RichTextEditor("#div_editor1", editor1cfg);
-</script>
 @endsection

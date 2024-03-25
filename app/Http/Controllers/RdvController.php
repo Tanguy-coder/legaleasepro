@@ -43,28 +43,10 @@ class RdvController extends Controller
         return redirect()->route('rdvs.index')->with('success','rendez-vous programmé avec succès');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function calendrier()
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+        $rdvs = Rdv::where('deja',0)->orderBy('date', 'DESC')->get();
+        return view('pages.agenda.calendrier', compact('rdvs'));
     }
 
     /**
@@ -72,9 +54,9 @@ class RdvController extends Controller
      */
     public function destroy(Rdv $rdv)
     {
-        dd('ok');
+        // dd('ok');
         $rdv->delete();
 
-        return redirect()->route('rdvs.index')->wwith('delete', 'Rendez-vous annulé avec succès');
+        return redirect()->route('rdvs.index')->with('delete', 'Rendez-vous annulé avec succès');
     }
 }

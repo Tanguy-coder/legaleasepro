@@ -62,8 +62,10 @@ class DocumentController extends Controller
         return response()->download($filePath);
     }
 
-      public function recherche(){
-        $data=Document::all();
+      public function recherche()
+      {
+        $data = Document::all();
+
         return view("pages.documents.recherche",compact('data'));
     }
 }

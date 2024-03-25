@@ -35,6 +35,8 @@ class AudienceController extends Controller
             "resume" => $request->resume,
         ]);
 
+        Rdv::whereId($request->rdv_id)->update(["deja"=>1]);
+
         return redirect()->route('audiences.index')->with('success','Audience  ajoutée avec succès');
     }
 

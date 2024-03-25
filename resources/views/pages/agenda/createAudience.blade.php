@@ -40,6 +40,7 @@ Nouvel entretien
                         </div>
                     </div>
                     <input type="hidden" name="client_id" value="{{ $client->id }}">
+                    <input type="hidden" name="rdv_id" value="{{ $rdv->id }}">
                 </div>
                 <div class="row">
                     <div class="mb-3 col-md-12">

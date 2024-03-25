@@ -53,10 +53,10 @@ Liste des dossiers
 
                     </div>
                 </div>
-                <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated tada" >
+                <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown" >
 
                     <div class="row" id="dossiers_liste" >
-
+                        <p class="text-center mt-5">Choisir le client et les informations apparaitront ici</p>
                     </div>
 
                 </div>
@@ -87,7 +87,7 @@ Liste des dossiers
                 data.forEach(function (dossier) {
                 productHtml += '<div class="col-md-2 dossier">';
                     productHtml += '<a href="/dossiers/' + dossier.id + '"> ';
-                    
+
                     productHtml += '<div>';
                         productHtml += '<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">';
                             productHtml += '<path fill="#FFA000" d="M40,12H22l-4-4H8c-2.2,0-4,1.8-4,4v8h40v-4C44,13.8,42.2,12,40,12z"></path>';
