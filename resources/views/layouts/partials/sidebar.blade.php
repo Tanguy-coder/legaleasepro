@@ -123,7 +123,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="{{ route('traitement') }}">
                         <span class="title">Traitements</span>
                     </a>
                 </li>

@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('libelle');
             $table->text('resume');
-            $table->boolean('type');
-            $table->text('model');
+            $table->string('preuve')->nullable();
+            $table->integer('type');
+            $table->text('model-constat')->nullable();
             $table->timestamps();
         });
     }

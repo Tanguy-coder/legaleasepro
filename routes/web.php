@@ -7,6 +7,7 @@ use App\Http\Controllers\DossierController;
 use App\Http\Controllers\EntretienController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RdvController;
+use App\Http\Controllers\TraitementController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VersionController;
 use Illuminate\Support\Facades\Route;
@@ -26,7 +27,7 @@ Route::get('/', [HomeController::class,'index']);
 
 //administration
 
-Route::middleware(['auth', ])->group(function () {
+Route::middleware(['api', ])->group(function () {
 Route::resource('/users', UserController::class,);
 Route::resource('/groupes', UserController::class,)->except('destroy');
 
@@ -64,6 +65,12 @@ Route::post('version/create', [VersionController::class, 'create'])->name('versi
 
 //calendrier
 Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier');
+
+/*================================ TRAITEMENT ==============================*/
+
+Route::get('traitement',[TraitementController::class,'index'])->name('traitement');
+    Route::get('/traitement/{type}/create', [TraitementController::class, 'create'])->name('traitement.create');
+    Route::post('/traitement/store', [TraitementController::class, 'store'])->name('traitement.store');
 
 });
 
