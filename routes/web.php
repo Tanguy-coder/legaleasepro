@@ -24,9 +24,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class,'index']);
 
+//administration
+
+Route::middleware(['auth', ])->group(function () {
 Route::resource('/users', UserController::class,);
 Route::resource('/groupes', UserController::class,)->except('destroy');
 
+//clients
 Route::resource('clients', ClientController::class,)->except(['destroy']);
 Route::get('/client/{client}/dowload',[ClientController::class,'download'])->name('clients.download');
 
@@ -55,9 +59,12 @@ Route::get('/documents/{document}', [DocumentController::class, 'index'])->name(
 Route::get('/document/{version}/dowload',[DocumentController::class,'download'])->name('documents.download');
 Route::get('/document/recherche', [DocumentController::class, 'recherche'])->name('documents.recherche');
 
+//versionnement
 Route::post('version/create', [VersionController::class, 'create'])->name('versions.create');
 
-
+//calendrier
 Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier');
+
+});
 
 require __DIR__.'/auth.php';

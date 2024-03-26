@@ -178,7 +178,7 @@
     $(document).ready(function() {
     var table = $('#example').DataTable( {
     lengthChange: false,
-    buttons: [ 'copy', 'excel','csv', 'pdf', 'colvis', ]
+    buttons: [ 'copy', 'excel','csv', 'pdf','print', 'colvis', ]
     } );
 
     table.buttons().container()

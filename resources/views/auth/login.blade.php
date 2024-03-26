@@ -38,12 +38,12 @@
                             <div class="checkbox checkbox-circle checkbox-info peers ai-c">
                                 <input type="checkbox" id="inputCall1" name="remember" class="peer">
                                 <label for="inputCall1" class=" peers peer-greed js-sb ai-c form-label">
-                                    <span class="peer peer-greed">Remember Me</span>
+                                    <span class="peer peer-greed">Se souvenir de moi</span>
                                 </label>
                             </div>
                         </div>
                         <div class="peer">
-                            <button type="submit" class="btn btn-primary btn-color">Login</button>
+                            <button type="submit" class="btn btn-primary btn-color"> <i class="fa fa-sign-in" aria-hidden="true"></i> Connexion</button>
                         </div>
                     </div>
                 </div>

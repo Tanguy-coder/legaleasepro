@@ -51,7 +51,7 @@ Détails du dossier
                 </div>
                 <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown">
                     <div class="card-header">
-                        <h6 class="text-center"> Description du dossier :</h6>
+                        <h6 class="text-start"> Description du dossier :</h6>
                         <p class="text-center"> {!! $dossier->description !!}</p>
                     </div>
                     <div class="card-header">
