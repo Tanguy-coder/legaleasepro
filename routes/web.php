@@ -71,6 +71,8 @@ Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier
 Route::get('traitement',[TraitementController::class,'index'])->name('traitement');
     Route::get('/traitement/{type}/create', [TraitementController::class, 'create'])->name('traitement.create');
     Route::post('/traitement/store', [TraitementController::class, 'store'])->name('traitement.store');
+    Route::get('/traitement/{id}/delete', [TraitementController::class, 'destroy'])->name('traitement.delete');
+    Route::get('/traitement/{item}/show', [TraitementController::class, 'show'])->name('traitement.show');
 
 });
 

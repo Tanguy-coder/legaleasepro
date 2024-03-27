@@ -14,10 +14,11 @@ return new class extends Migration
         Schema::create('traitements', function (Blueprint $table) {
             $table->id();
             $table->string('libelle');
+
             $table->text('resume');
             $table->string('preuve')->nullable();
             $table->integer('type');
-            $table->text('model-constat')->nullable();
+            $table->text('model_constat')->nullable();
             $table->timestamps();
         });
     }

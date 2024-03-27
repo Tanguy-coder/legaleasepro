@@ -27,17 +27,41 @@ class TraitementController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
+    public function store(Request $request){
+        $store='';
+        if (!!$request->file) {
+            $filename = strtolower($request->libelle);
+            $ext = $request->file('file')->getClientOriginalExtension();
+            $url = 'Traiements/' . $filename . '/preuve.' . $ext;
+        }
+        if ($request->type==2) {
+            $store = Traitement::create([
+                "libelle" => $request->libelle,
+                "resume"=>$request->resume,
+                "type"=>$request->type,
+                "preuve"=>$url
+            ]);
+        }else{
+            $store = Traitement::create([
+                "libelle" => $request->libelle,
+                "resume" => $request->resume,
+                "type" => $request->type,
+                "model_constat" => $request->text
+            ]);
+        }
+
+        if ((!!$request->file ) && !!$store) {
+            $request->file->storeAs('Traitements/' . $filename, 'preuve.' . $ext, 'public');
+        }
+        return back()->with('success', 'Traitement Enrégistré avec succès');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Traitement $item)
     {
-        //
+        return view('pages.traitements.show',compact('item'));
     }
 
     /**
@@ -59,8 +83,10 @@ class TraitementController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Traitement $id)
     {
-        //
+        $id->delete();
+        return back()->with('success', 'Traitement supprimé avec succès');
+
     }
 }

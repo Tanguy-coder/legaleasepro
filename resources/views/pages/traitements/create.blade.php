@@ -37,8 +37,8 @@
 
                     <div class="mb-3 col">
                         <label class="form-label" for="Libelle">Libellé</label>
-                        <input type="text" class="form-control" required name="Libelle" id="Libelle"
-                            placeholder="Libellé">
+                        <input type="text" class="form-control" required name="libelle" id="libelle"
+                            placeholder="libellé">
                         <div class="invalid-feedback">
                             veuillez renseigner le libellé
                         </div>
@@ -56,7 +56,7 @@
                     @if ($type==2)
                         <div class="mb-3 col-md-12">
                             <label class="form-label" for="preuve">Charger une preuve</label>
-                            <input type="file" class="form-control" name="file" id="preuve" placeholder="preuve">
+                            <input type="file" required class="form-control" name="file" id="preuve" placeholder="preuve">
                         </div>
                     @else
                         <div class="mb-3 col-md-12">
@@ -68,16 +68,12 @@
                         </div>
                     @endif
 
-
                 </div>
                 <div class="footer">
                     <button type="submit" class=" btn btn-primary btn-color float-end"> <i class=" ti-save"></i>
                     Enrégistrer
                     </button>
                 </div>
-
-
-
 
             </form>
         </div>

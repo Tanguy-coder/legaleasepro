@@ -28,6 +28,7 @@
                     <table id="example" class="table table-striped" style="width:100%">
                         <thead class="table-dark">
                             <tr class="text-center">
+                                <th scope="col">#</th>
                                 <th scope="col">LIBELLE</th>
                                 <th scope="col">RESUME</th>
                                 <th scope="col">TYPE</th>
@@ -39,19 +40,32 @@
                         <tbody>
                             @foreach ($data as $item)
                                 <tr>
+                                    <td>traitement-{{ $item->id }}</td>
+
                                     <td>{{ $item->libelle }}</td>
                                     <td>{{ $item->resume }}</td>
-                                    <td>{{ $item->type }}</td>
                                     <td>
-                                        <a href="" class="btn btn-light btn-sm me-1"
-                                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Voir les versions"><i
+                                        @if ($item->type == 1)
+                                            Model
+                                        @endif
+                                        @if ($item->type == 2)
+                                            Preuve
+                                        @endif
+                                        @if ($item->type == 3)
+                                            Constat
+                                        @endif
+
+                                    </td>
+                                    <td>
+                                        <a href="{{ route('traitement.show',$item->id) }}" class="btn btn-light btn-sm me-1"
+                                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Voir les details"><i
                                                 class="link-icon fa fa-eye-slash text-success"></i>
-                                        </a></td>
-                                    <td>{{ $item->dossier->client->prenom }}</td>
+                                        </a>
+                                    </td>
                                     <td>
-                                        <a href="" class="btn btn-light btn-sm me-1"
-                                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Voir les versions"><i
-                                                class="link-icon fa fa-trush text-danger"></i>
+                                        <a href="{{ route('traitement.delete',$item->id) }}" class="btn btn-light btn-sm me-1"
+                                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="supprimer ce traitement"><i
+                                                class="link-icon fa fa-trash text-danger"></i>
                                         </a>
                                     </td>
                                 </tr>
