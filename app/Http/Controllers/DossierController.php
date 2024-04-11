@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Resources\DossierResource;
+use App\Models\Acteur;
 use App\Models\CategorieDossier;
 use App\Models\Client;
 use App\Models\Document;
@@ -50,13 +51,13 @@ class DossierController extends Controller
 
     public function show(Dossier $dossier)
     {
-        // dd($dossier);
+        // dd();
         $client = Client::whereId($dossier->client_id)->first();
-        $datas = Client::whereHas('dossiers')->orderBy('nom', 'ASC')->get();
+        // $datas = Client::whereHas('dossiers')->orderBy('nom', 'ASC')->get();
         $documents = Document::where('dossier_id', $dossier->id)->get();
-        // $documents = Document
+$acteurs = Acteur::join('acteur_dossier','acteur_dossier.acteur_id','acteurs.id')->where('dossier_id',$dossier->id)->get();        // $documents = Document
 
-        return view('pages.dossiers.show', compact('dossier', 'client', 'datas','documents'));
+        return view('pages.dossiers.show', compact('dossier', 'client','documents','acteurs'));
     }
 
 

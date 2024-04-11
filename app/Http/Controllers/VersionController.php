@@ -12,7 +12,7 @@ class VersionController extends Controller
     {
         $document_id = $request->document_id;
         $document = Document::whereId($document_id)->first();
-        // dd($request->all());
+        // dd($document);
         $version = Version::where('document_id', $document_id)->first();
         $code = Version::where('document_id', $document_id)->max('code');
         $ext = $request->file('file')->getClientOriginalExtension();

@@ -8,7 +8,7 @@ Détails du dossier
 <div class="full-container">
     <div class="peers fxw-nw pos-r">
         <!-- Sidebar -->
-        <div class="peer bdR" id="chat-sidebar">
+        {{-- <div class="peer bdR" id="chat-sidebar">
             <div class="layers h-100">
                 <!-- Search -->
                 <div class="bdB layer w-100">
@@ -31,7 +31,7 @@ Détails du dossier
                     @endforeach
                 </div>
             </div>
-        </div>
+        </div> --}}
 
         <!-- Chat Box -->
         <div class="peer peer-greed tada" id='chat-box'>
@@ -51,20 +51,30 @@ Détails du dossier
                 </div>
                 <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown">
                     <div class="card-header">
-                        <h6 class="text-start"> Description du dossier :</h6>
-                        <p class="text-center"> {!! $dossier->description !!}</p>
+                        <p class=""> Description du dossier : {!! $dossier->description !!}</p>
                     </div>
                     <div class="card-header">
-                        <h6 class="text-center text-primary">Documents du dossier : {{ $dossier->categorieDossier->libelle }} de {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h6>
+                        <div class="row">
+                            <div class="col-6">
+                                <li class="text-start"> Montant dossier : {{number_format($dossier->montant,0 ,'.', ' ')}} XOF</>
+                                <li class="text-start"> Reste à payer : {{number_format($dossier->reste,0 ,'.', ' ')}} XOF</>
+                                <li class="text-start"> Echéance : {{ Carbon\Carbon::parse($dossier->echeance)->format('d M, Y') }}</>
+                            </div>
+                            <div class="col-6">
+                                <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal1"
+                                    title="Ajouter un document">
+                                    Ajouter un règlement
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-header">
+                        <h6 class="text-center text-success">Documents du dossier : {{ $dossier->categorieDossier->libelle }} de {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h6>
                     </div>
                     <div class="card-header">
                         <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Ajouter un document">
                             <i class="fa fa-upload" aria-hidden="true"></i>
                         </button>
-
-                        <a href="{{ route('dossiers.archiver',$dossier->id) }}" class="btn btn-danger btn-sm float-start" title="Archiver">
-                            <i class="fa fa-upload" aria-hidden="true"></i>
-                        </a>
                     </div>
 
                     <div class="row" id="dossiers_liste">
@@ -94,6 +104,32 @@ Détails du dossier
                         </div>
                     </div>
 
+                    <div class="card-header">
+                        <div class="row">
+                            <div class="col-6">
+                                <p>Parties prenantes</p>
+                                @if ($acteurs->isNotEmpty())
+                                <ul style="list-style: none;">
+                                    @foreach($acteurs as $acteur)
+                                        <li><strong>{{$acteur->nom}} {{$acteur->prenom}} : </strong>{{$acteur->role}}</li>
+                                    @endforeach
+                                @else
+                                Aucun acteur pour ce dossier
+                                @endif
+                            </div>
+                            <div class="col-6">
+                                <a href="{{ route('acteurs.create',$dossier->id) }}" class="btn btn-primary btn-sm float-end" title="Ajouter un acteur">
+                                    Ajouter un acteur
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-footer">
+                        <a href="{{ route('dossiers.archiver',$dossier->id) }}" class="btn btn-danger btn-sm float-start" title="Archiver">
+                            <i class="fa fa-archive" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
 
             </div>
@@ -140,16 +176,55 @@ Détails du dossier
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Renseigner les champs du formulaire</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mT-30">
+                    <form method="Post" action="{{ route('documents.store') }}" enctype="multipart/form-data"
+                        id="needs-validation" novalidate>
+                        @csrf
+
+                        <div class="mb-3 ">
+                            <label class="form-label" for="montant">Montant</label>
+                            <input type="number" class="form-control" required name="montant" id="montant"
+                                placeholder="Montant">
+                            <div class="invalid-feedback">
+                                veuillez renseigner la Montant
+                            </div>
+                        </div>
+                        <div class="mb-3 ">
+                            <label class="form-label" for="file">Date</label>
+                            <input type="date" class="form-control" required name="date" id="date" placeholder="date">
+                            <div class="invalid-feedback">
+                                veuillez Choisir un fichier
+                            </div>
+                        </div>
+                        <input type="hidden" name="dossier_id" value="{{ $dossier->id }}">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                <button type="submit" class="btn btn-primary">Créer</button>
+            </div>
+            </form>
+        </div>
+    </div>
+</div>
 @endsection
 
 
 @section('extra-js')
 <script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
-<script>
+{{-- <script>
     $(document).ready(function () {
         $(document).on('click', '.client', function () {
 
-            // var client_id = $('.client input[type="hidden"]').val();
             var client_id = $(this).find('input[type="hidden"]').val();
             // alert(client_id);
             if (!isNaN(client_id )) {
@@ -220,6 +295,6 @@ Détails du dossier
         }
     });
     });
-</script>
+</script> --}}
 
 @endsection

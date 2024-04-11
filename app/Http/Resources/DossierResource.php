@@ -23,10 +23,10 @@ class DossierResource extends JsonResource
             'description' => $this->description,
             'client' => $this->client->nom . ' ' . $this->client->prenom,
             'categorie' => $this->categorieDossier->libelle,
-            'echeance' => $this->echeance,
+            'echeance' => Carbon::parse($this->echeance)->format('d M, Y'),
             'duree_reste' => $this->duree_reste,
             'date_archivage' => Carbon::parse($this->date_archivage)->format('d M, Y'),
-            'cree' => Carbon::parse($this->created_ad)->format('d M, Y') ,
+            'cree' => Carbon::parse($this->created_at)->format('d M, Y') ,
         ];
     }
 }

@@ -117,7 +117,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="">
+                    <a class='sidebar-link' href="{{ route('categories.index') }}">
                         <span class="title">Catégorie dossiers</span>
                     </a>
                 </li>
@@ -172,7 +172,7 @@
         <li class="nav-item dropdown">
             <a class="dropdown-toggle" href="javascript:void(0);">
                 <span class="icon-holder">
-                    <i class="c-red-500 ti-comments-smiley"></i>
+                    <i class="c-red-500 fa fa-home"></i>
                 </span>
                 <span class="title">Administrations</span>
                 <span class="arrow">

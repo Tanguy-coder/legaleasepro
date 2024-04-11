@@ -32,7 +32,7 @@ Liste des utilisateurs
                             <td>{{ $user->email }}</td>
                             <td>
                                 <a href="{{ route('users.show',$user->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
-                                    data-bs-placement="bottom" data-bs-title="Voire"><i class="link-icon fa fa-eye-slash text-success"></i></a>
+                                    data-bs-placement="bottom" data-bs-title="Voire"><i class="link-icon fa fa-eye text-success"></i></a>
                                 <a href="{{ route('users.edit',$user->id) }}" class="btn btn-light btn-sm me-1" data-bs-toggle="tooltip"
                                     data-bs-placement="bottom" data-bs-title="Editer"><i class="link-icon fa fa-pencil text-primary"></i></a>
                             </td>

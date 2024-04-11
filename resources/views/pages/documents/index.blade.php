@@ -10,7 +10,7 @@ Versions
         <h6 class="text-center text-primary">Versions du document : {{ $document->designation }}</h6>
     </div>
     <div class="card-header">
-        <button type="button" class="btn btn-danger btn-sm float-end" data-bs-toggle="modal" title="Ajouter une version"
+        <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" title="Ajouter une version"
             data-bs-target="#exampleModal">
             <i class="fa fa-upload" aria-hidden="true"></i>
         </button>
@@ -18,10 +18,10 @@ Versions
     <div class="row">
 
         <div class="col-lg-12">
-            @foreach ($versions as $document)
+            @foreach ($versions as $version)
             <div class="file-box">
                 <div class="file">
-                    <a href="{{ asset('/storage/'.$document->repertoire.'/'.$document->file_name) }}" target="_blank">
+                    <a href="{{ asset('/storage/'.$version->repertoire.'/'.$version->file_name) }}" target="_blank">
                         <span class="corner"></span>
                         <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 64 64">
                             <path fill="#37d0ee"
@@ -42,10 +42,10 @@ Versions
                         </svg>
                     </a>
                     <div class="file-name">
-                        <a href="{{ route('documents.download',$document->id) }}">{{ $document->file_name }} <i class="fa fa-download" aria-hidden="true"></i></a>
+                        <a href="{{ route('documents.download',$version->id) }}">{{ $version->file_name }} <i class="fa fa-download" aria-hidden="true"></i></a>
                         <br />
-                        <small class="text-success">{{ $document->message }}</small> <br>
-                        <small>Créé le: {{ Carbon\Carbon::parse($document->created_at)->format('d M, Y à H:i') }}</small>
+                        <small class="text-success">{{ $version->message }}</small> <br>
+                        <small>Créé le: {{ Carbon\Carbon::parse($version->created_at)->format('d M, Y à H:i') }}</small>
                     </div>
 
                 </div>

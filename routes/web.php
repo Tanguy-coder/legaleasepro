@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\ActeurController;
 use App\Http\Controllers\AudienceController;
+use App\Http\Controllers\CategorieDossierController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\DossierController;
@@ -27,7 +29,7 @@ Route::get('/', [HomeController::class,'index']);
 
 //administration
 
-Route::middleware(['api', ])->group(function () {
+Route::middleware(['auth', ])->group(function () {
 Route::resource('/users', UserController::class,);
 Route::resource('/groupes', UserController::class,)->except('destroy');
 
@@ -53,6 +55,17 @@ Route::get('/client/dossier/search', [DossierController::class, 'search']);
 Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
 Route::get('/dossiers/{dossier}/archiver', [DossierController::class, 'archiver'])->name('dossiers.archiver');
 Route::get('/archives', [DossierController::class, 'archives'])->name('dossiers.archives');
+
+//Acteurs
+
+Route::resource('acteurs', ActeurController::class)->except('create');
+Route::get('acteurs/create/{dossier}', [ActeurController::class, 'create'])->name('acteurs.create');
+
+
+////Catégorie Dossier
+
+Route::resource('/categories', CategorieDossierController::class,);
+    Route::post('/traitemen', [CategorieDossierController::class, 'traitement'])->name('traitemen');
 
 //Route pour les documents
 Route::post('/documents/store', [DocumentController::class, 'store'])->name('documents.store');
