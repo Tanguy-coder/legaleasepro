@@ -29,7 +29,7 @@ Liste des clients
                                             <td>{{ $item->libelle }} </td>
                                             <td>{{ $item->duree_conservation }} ans</td>
                                             <td>
-                                                <a href="" class="btn btn-success btn-sm"> <i class="fa fa-check" aria-hidden="true"></i> </a>
+                                                <a href="{{ route('assigner',$item->id) }}" class="btn btn-success btn-sm"> <i class="fa fa-check" aria-hidden="true"></i> </a>
                                                 <a href="" class="btn btn-primary btn-sm"> <i class="fa fa-pencil" aria-hidden="true"></i> </a>
                                             </td>
                                         </tr>
@@ -54,21 +54,15 @@ Liste des clients
                                     <thead>
                                         <tr>
                                             <th scope="col">Libelle</th>
-                                            <th scope="col">Conservation</th>
-                                            <th scope="col">Action</th>
+                                            <th scope="col">Résumé</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @foreach ($categories as $item)
+                                        @foreach ($traitements as $item)
                                         <tr>
                                             <td>{{ $item->libelle }} </td>
-                                            <td>{{ $item->duree_conservation }} ans</td>
-                                            <td>
-                                                <a href="" class="btn btn-success btn-sm"> <i class="fa fa-check" aria-hidden="true"></i>
-                                                </a>
-                                                <a href="" class="btn btn-primary btn-sm"> <i class="fa fa-pencil" aria-hidden="true"></i>
-                                                </a>
-                                            </td>
+                                            <td>{{ $item->resume }}</td>
+
                                         </tr>
                                         @endforeach
                                     </tbody>
@@ -133,7 +127,7 @@ Liste des clients
                                 </div>
                                 <div class="modal-body">
                                     <div class="mT-30">
-                                        <form method="Post" action="{{ route('categories.store') }}" enctype="multipart/form-data"
+                                        <form method="Post" action="{{ route('traitemen') }}" enctype="multipart/form-data"
                                             id="needs-validation" novalidate>
                                             @csrf
 
@@ -143,6 +137,14 @@ Liste des clients
                                                     placeholder="libelle">
                                                 <div class="invalid-feedback">
                                                     veuillez renseigner le libelle
+                                                </div>
+                                            </div>
+
+                                            <div class="mb-3 ">
+                                                <label class="form-label" for="resume">Description</label>
+                                                <input type="text" class="form-control" required name="resume" id="resume" placeholder="resume">
+                                                <div class="invalid-feedback">
+                                                    veuillez renseigner le resume
                                                 </div>
                                             </div>
 

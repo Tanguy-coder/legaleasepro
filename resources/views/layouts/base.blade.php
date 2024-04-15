@@ -195,6 +195,28 @@
         });
     </script>
 
+    <script>
+        // Fonction pour confirmer la
+        function confirmer(event, url,title,icon) {
+            event.preventDefault();
+            Swal.fire({
+                title: title,
+                text: "Vous ne pourrez pas revenir en arrière!",
+                icon: icon,
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Oui, passer!',
+                cancelButtonText: 'Annuler'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si l'utilisateur clique sur "Oui, supprimer", vous pouvez rediriger l'utilisateur vers une autre page
+                    window.location.href = url; // Redirection vers l'URL spécifiée
+                }
+            });
+        }
+    </script>
+
     @yield('extra-js')
 </body>
 

@@ -37,21 +37,24 @@
 
                     <div class="mb-3 col">
                         <label class="form-label" for="Libelle">Libellé</label>
-                        <input type="text" class="form-control" required name="libelle" id="libelle"
+                        <input type="text" class="form-control" required name="libelle" id="libelle" value="{{ $data->libelle }}"
                             placeholder="libellé">
                         <div class="invalid-feedback">
                             veuillez renseigner le libellé
                         </div>
                     </div>
+                    <input type="hidden" name="dossier_id" value="{{ $dossier->id }}">
+                    <input type="hidden" name="rang" value="{{ $rang }}">
                     <div class="mb-3 col">
                         <label class="form-label" for="resumé">Résumé</label>
                         <input type="text" class="form-control" required name="resume" id="resume"
-                            placeholder="résumé">
+                            placeholder="résumé" value="{{ $data->resume }}">
                         <div class="invalid-feedback">
                             veuillez renseigner le résumé
                         </div>
                     </div>
                     <input type="hidden" name="type" value="{{ $type }}">
+                    <input type="hidden" name="data" value="{{ $data->id }}">
                 <div class="row">
                     @if ($type==2)
                         <div class="mb-3 col-md-12">

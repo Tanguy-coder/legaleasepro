@@ -2,7 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Client;
+use App\Models\Document;
+use App\Models\Dossier;
 use App\Models\Traitement;
+use App\Models\Version;
 use Illuminate\Http\Request;
 
 class TraitementController extends Controller
@@ -19,41 +23,78 @@ class TraitementController extends Controller
     /**
      * Show the form for creating a new resource.
      */
-    public function create($type)
+    public function create($type, Dossier $dossier, $rang, Traitement $traitement)
     {
-        return view('pages.traitements.create', compact('type'));
+        $data = $traitement;
+        return view('pages.traitements.create', compact('type','data','rang','dossier'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request){
-        $store='';
-        if (!!$request->file) {
-            $filename = strtolower($request->libelle);
-            $ext = $request->file('file')->getClientOriginalExtension();
-            $url = 'Traiements/' . $filename . '/preuve.' . $ext;
+        // dd($request->all());
+        
+        //Mise à jour de l'étape du dossier
+        $dossier = Dossier::findOrFail($request->dossier_id);
+        if ($dossier->etape <= $request->rang) {
+            $dossier->etape = $request->rang;
+            $dossier->save();
         }
-        if ($request->type==2) {
-            $store = Traitement::create([
+
+        //Création du document de base
+        $document = new Document();
+        $document->designation =  $request->libelle;
+        $document->dossier_id = $dossier->id;
+        $document->save();
+
+        //Récupération Du client pour classer les preuves des traitement de son dossier
+
+        $client = Client::findOrFail($dossier->client_id);
+        $client_folder = strtolower($client->nom) . '' . strtolower($client->prenom);
+
+        //Configuration du message en fonction du traitement
+        $message = "";
+
+        $type = $request->type;
+        $type == 1 ? $message = 'Model de ' : ($type == 2 ? $message = 'Preuve de ' : $message = 'Acte de ');
+
+
+        // dd($dossier);
+        $traitement = Traitement::whereId($request->data)->first();
+
+        // dd($traitement);
+        $store='';
+        $url = '';
+        $filename = strtolower($request->libelle);
+        if (!!$request->file) {
+
+            $ext = $request->file('file')->getClientOriginalExtension();
+            $url = 'Traiements/'. $filename . '/preuve.' . $ext;
+        }
+            $store = $traitement->update([
                 "libelle" => $request->libelle,
                 "resume"=>$request->resume,
                 "type"=>$request->type,
-                "preuve"=>$url
-            ]);
-        }else{
-            $store = Traitement::create([
-                "libelle" => $request->libelle,
-                "resume" => $request->resume,
-                "type" => $request->type,
+                "preuve"=>$url,
                 "model_constat" => $request->text
             ]);
-        }
+
+            $version = Version::create([
+                'code' => 1,
+                'message' => $message.$request->libelle,
+                'repertoire' => 'Traitements/'.$client_folder.'/' . $filename . '/',
+                'user_id' =>  auth()->user()->id,
+                'contenu' =>$request->text,
+                'file_name' =>$url,
+                'document_id' => $document->id,
+            ]);
+
 
         if ((!!$request->file ) && !!$store) {
-            $request->file->storeAs('Traitements/' . $filename, 'preuve.' . $ext, 'public');
+            $request->file->storeAs('Traitements/'.$client_folder.'/' . $filename, 'preuve.' . $ext, 'public');
         }
-        return back()->with('success', 'Traitement Enrégistré avec succès');
+        return redirect()->route('categories.index')->with('success', 'Traitement Enrégistré avec succès');
     }
 
     /**
@@ -64,20 +105,9 @@ class TraitementController extends Controller
         return view('pages.traitements.show',compact('item'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function acte(Version $version)
     {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+        return view('pages.traitements.acte', compact('version'));
     }
 
     /**

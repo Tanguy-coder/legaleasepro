@@ -10,21 +10,7 @@
             <div class="col-md-12">
                 <div class="bgc-white bd bdrs-3 p-20 mB-20">
                     <h4 class="c-grey-900 mB-20">Liste des traitements</h4>
-                    <p class="text-center">
-                        <a href="{{ route('traitement.create',1) }}" class="btn btn-primary btn-sm me-1"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Rediger un model">
-                            Rediger un model
-                        </a>
-                        <a href="{{ route('traitement.create',2) }}" class="btn btn-secondary btn-sm me-1"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Télecharger une preuve">
-                            Télecharger une preuve
-                        </a>
-                        <a href="{{ route('traitement.create',3) }}" class="btn btn-warning text-black btn-sm me-1"
-                            data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Rediger un constat">
-                             Rediger un constat
-                        </a>
-                    </p>
-                    <hr>
+                    
                     <table id="example" class="table table-striped" style="width:100%">
                         <thead class="table-dark">
                             <tr class="text-center">

@@ -22,8 +22,8 @@ class VersionController extends Controller
             'repertoire' => $version->repertoire,
             'file_name' => $filename,
             'message' => $request->designation,
-            // 'user_id' => auth()->id(),
-            'user_id' => 1,
+            'user_id' => auth()->id(),
+            // 'user_id' => 1,
             'document_id' => $document->id
         ]);
         if ($store) {

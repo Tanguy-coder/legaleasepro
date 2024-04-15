@@ -103,6 +103,23 @@ Détails du dossier
                             </div>
                         </div>
                     </div>
+                    <hr>
+
+                    <div class="masonry-item col-md-12">
+                        <div class="d-flex justify-content-center align-items-center ">
+                            <div class="p-20  text-center">
+                                <h6 class="c-grey-900">Étapes du dossier</h6>
+                                <div class="mt-4">
+                                    @for($i=0;$i<count($trait);$i++) <a class="btn  btn-sm mb-2 @if ($trait[$i]->rang <= $dossier->etape) btn-success @else btn-primary @endif"
+                                        href="" onclick="confirmer(event, '{{ route('traitement.create',[$trait[$i]->type, $dossier->id,$trait[$i]->rang,$trait[$i]->id]) }}','Êtes-vous sûr de passer à cette étape?', 'warning')">
+                                        {{$trait[$i]->libelle}}
+                                        </a>
+                                    @endfor
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
 
                     <div class="card-header">
                         <div class="row">
@@ -111,7 +128,7 @@ Détails du dossier
                                 @if ($acteurs->isNotEmpty())
                                 <ul style="list-style: none;">
                                     @foreach($acteurs as $acteur)
-                                        <li><strong>{{$acteur->nom}} {{$acteur->prenom}} : </strong>{{$acteur->role}}</li>
+                                        <li><strong>{{$acteur->nom}} {{$acteur->prenom}} : </strong>{{$acteur->role}}, {{ $acteur->telephone }}</li>
                                     @endforeach
                                 @else
                                 Aucun acteur pour ce dossier
@@ -186,8 +203,8 @@ Détails du dossier
             </div>
             <div class="modal-body">
                 <div class="mT-30">
-                    <form method="Post" action="{{ route('documents.store') }}" enctype="multipart/form-data"
-                        id="needs-validation" novalidate>
+                    <form method="Post" action="{{ route('reglements.store') }}" enctype="multipart/form-data"
+                        id="needs-validation2" novalidate>
                         @csrf
 
                         <div class="mb-3 ">
@@ -199,10 +216,23 @@ Détails du dossier
                             </div>
                         </div>
                         <div class="mb-3 ">
-                            <label class="form-label" for="file">Date</label>
+                            <label class="form-label" for="file">Date du règlement</label>
                             <input type="date" class="form-control" required name="date" id="date" placeholder="date">
                             <div class="invalid-feedback">
-                                veuillez Choisir un fichier
+                                veuillez renseigner la date
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="inputState">Type de paiement</label>
+                            <select id="type" class="form-control" required name="type">
+                                <option selected></option>
+                                <option value="1">Espèce</option>
+                                <option value="2">Mobile</option>
+                                <option value="3">Chèque</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                veuillez choisir le type de paiement
                             </div>
                         </div>
                         <input type="hidden" name="dossier_id" value="{{ $dossier->id }}">
@@ -210,7 +240,7 @@ Détails du dossier
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
-                <button type="submit" class="btn btn-primary">Créer</button>
+                <button type="submit" class="btn btn-primary">Valider</button>
             </div>
             </form>
         </div>
@@ -220,81 +250,40 @@ Détails du dossier
 
 
 @section('extra-js')
-<script src="{{ asset('js/jquery-3.5.1.min.js') }}"></script>
-{{-- <script>
-    $(document).ready(function () {
-        $(document).on('click', '.client', function () {
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (function() {
+            'use strict';
 
-            var client_id = $(this).find('input[type="hidden"]').val();
-            // alert(client_id);
-            if (!isNaN(client_id )) {
-                $.ajax({
-                url: '/fetch/dossier/'+ client_id,
-                type: 'GET',
-                // data: { client_id: client_id },
-                success: function (data) {
-                    var productHtml= '';
-                data.forEach(function (dossier) {
-                productHtml += '<div class="col-md-2 dossier">';
-                    productHtml += '<a href="/dossiers/' + dossier.id + '"> ';
-
-                    productHtml += '<div>';
-                        productHtml += '<svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 48 48">';
-                            productHtml += '<path fill="#FFA000" d="M40,12H22l-4-4H8c-2.2,0-4,1.8-4,4v8h40v-4C44,13.8,42.2,12,40,12z"></path>';
-                            productHtml += '<path fill="#FFCA28" d="M40,12H8c-2.2,0-4,1.8-4,4v20c0,2.2,1.8,4,4,4h32c2.2,0,4-1.8,4-4V16C44,13.8,42.2,12,40,12z"></path>';
-                            productHtml += '</svg>';
-                        productHtml += '</div>';
-                    productHtml += '<div class="file-name">';
-                        productHtml += dossier.categorie;
-                    productHtml += '<br/>';
-                        productHtml += '<small>créé le: '+ dossier.cree +'</small>';
-                    productHtml += '</div>';
-                    productHtml += '</a>';
-                    productHtml += '</div>';
-                });
-
-                // Ajouter le HTML généré à votre page
-                $('#dossiers_liste').html(productHtml);
-
-
-                data.forEach(function (audience) {
-                var editor1cfg = {}
-                    editor1cfg.toolbar = "basic";
-                    var editor1 = new RichTextEditor("#div_editor1_"+audience.id, editor1cfg);
-                })
+            window.addEventListener('load', function() {
+                var form = document.getElementById('needs-validation');
+                form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
                 }
-            });
-            }
-        });
+                form.classList.add('was-validated');
+                }, false);
+            }, false);
+            })();
+</script>
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (function() {
+            'use strict';
 
-        $('#search').on('keyup', function () {
-            var search = $(this).val();
-        // console.log(search.length);
-        // $(this).addClass('tada');
-            if (search.length >= 0) {
-                $.ajax({
-                url: '/client/dossier/search',
-                type: 'GET',
-                data: { search: search },
-                success: function (data) {
-                    var productHtml = '';
-
-                    data.forEach(function (client) {
-                    productHtml += '<div class="peers fxw-nw ai-c p-20 bdB bgc-white bgcH-grey-50 cur-p client">';
-                        productHtml += '<input type="hidden" value="' + client.id + '">';
-                        productHtml += '<div class="peer peer-greed pL-20">';
-                            productHtml += '<h6 class="mB-0 lh-1 fw-400">' + client.nom + ' ' + client.prenom + '</h6>';
-                            productHtml += '<small class="lh-1 c-green-500">' + client.contact + '</small>';
-                            productHtml += '</div>';
-                        productHtml += '</div>';
-                    });
-
-                    $('#clients').html(productHtml);
+            window.addEventListener('load', function() {
+                var form = document.getElementById('needs-validation2');
+                form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
                 }
-            });
-        }
-    });
-    });
-</script> --}}
+                form.classList.add('was-validated');
+                }, false);
+            }, false);
+            })();
+</script>
+
 
 @endsection

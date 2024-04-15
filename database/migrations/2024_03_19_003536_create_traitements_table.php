@@ -14,7 +14,6 @@ return new class extends Migration
         Schema::create('traitements', function (Blueprint $table) {
             $table->id();
             $table->string('libelle');
-
             $table->text('resume');
             $table->string('preuve')->nullable();
             $table->integer('type');

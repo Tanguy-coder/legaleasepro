@@ -98,6 +98,8 @@ Liste des dossiers
                         productHtml += dossier.categorie;
                     productHtml += '<br/>';
                         productHtml += '<small>créé le: '+ dossier.cree +'</small>';
+                        productHtml += '<br />';
+                        productHtml += '<small class="text-danger">Étape du dossier: '+ dossier.etape +'</small>';
                     productHtml += '</div>';
                     productHtml += '</a>';
                     productHtml += '</div>';

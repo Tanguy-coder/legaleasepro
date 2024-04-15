@@ -9,6 +9,7 @@ use App\Http\Controllers\DossierController;
 use App\Http\Controllers\EntretienController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RdvController;
+use App\Http\Controllers\ReglementController;
 use App\Http\Controllers\TraitementController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VersionController;
@@ -65,7 +66,10 @@ Route::get('acteurs/create/{dossier}', [ActeurController::class, 'create'])->nam
 ////Catégorie Dossier
 
 Route::resource('/categories', CategorieDossierController::class,);
-    Route::post('/traitemen', [CategorieDossierController::class, 'traitement'])->name('traitemen');
+Route::post('/traitemen', [CategorieDossierController::class, 'traitement'])->name('traitemen');
+Route::get('/assigner/{categorieDossier}', [CategorieDossierController::class, 'assigner'])->name('assigner');
+Route::post('/lier', [CategorieDossierController::class, 'lier'])->name('lier');
+Route::get('/delete/assigne/{id}' ,[CategorieDossierController::class,'delete'])->name( 'delete.assigne' );
 
 //Route pour les documents
 Route::post('/documents/store', [DocumentController::class, 'store'])->name('documents.store');
@@ -82,10 +86,16 @@ Route::get('/calendrier', [RdvController::class,'calendrier'])->name('calendrier
 /*================================ TRAITEMENT ==============================*/
 
 Route::get('traitement',[TraitementController::class,'index'])->name('traitement');
-    Route::get('/traitement/{type}/create', [TraitementController::class, 'create'])->name('traitement.create');
-    Route::post('/traitement/store', [TraitementController::class, 'store'])->name('traitement.store');
-    Route::get('/traitement/{id}/delete', [TraitementController::class, 'destroy'])->name('traitement.delete');
-    Route::get('/traitement/{item}/show', [TraitementController::class, 'show'])->name('traitement.show');
+Route::get('/traitement/{type}/{dossier}/{rang}/{traitement}/create', [TraitementController::class, 'create'])->name('traitement.create');
+Route::post('/traitement/store', [TraitementController::class, 'store'])->name('traitement.store');
+Route::get('/traitement/{id}/delete', [TraitementController::class, 'destroy'])->name('traitement.delete');
+Route::get('/traitement/{item}/show', [TraitementController::class, 'show'])->name('traitement.show');
+Route::get('/acte/{version}', [TraitementController::class, 'acte'])->name('acte');
+
+
+    //Règlement des montants des dossiers
+Route::resource('/reglements', ReglementController::class)->except('show');
+Route::get('/reglements/{client}', [ReglementController::class, 'show'])->name('reglements.show');
 
 });
 

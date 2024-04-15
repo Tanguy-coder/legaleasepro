@@ -55,9 +55,16 @@ class DossierController extends Controller
         $client = Client::whereId($dossier->client_id)->first();
         // $datas = Client::whereHas('dossiers')->orderBy('nom', 'ASC')->get();
         $documents = Document::where('dossier_id', $dossier->id)->get();
-$acteurs = Acteur::join('acteur_dossier','acteur_dossier.acteur_id','acteurs.id')->where('dossier_id',$dossier->id)->get();        // $documents = Document
+        $acteurs = Acteur::join('acteur_dossier','acteur_dossier.acteur_id','acteurs.id')->where('dossier_id',$dossier->id)->get();        // $documents = Document
+        $trait = DB::table('categorie_traitements')
+                ->join('traitements','categorie_traitements.traitement_id','=','traitements.id')
+                ->where('categorie_traitements.categorie_dossier_id','=',$dossier->categorie_dossier_id)
+                ->select('traitements.id','traitements.type','traitements.libelle','traitements.model_constat','categorie_traitements.rang')
+                ->orderBy('rang','asc')
+                ->get();
 
-        return view('pages.dossiers.show', compact('dossier', 'client','documents','acteurs'));
+        // dd($trait);
+        return view('pages.dossiers.show', compact('dossier', 'client','documents','acteurs','trait'));
     }
 
 

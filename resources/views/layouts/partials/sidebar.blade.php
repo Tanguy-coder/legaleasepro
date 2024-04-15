@@ -99,12 +99,12 @@
             </ul>
         </li>
 
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown active">
             <a class="dropdown-toggle" href="javascript:void(0);">
                 <span class="icon-holder">
                     <i class="c-yellow-900 ti-folder"></i>
                 </span>
-                <span class="title">Dossiers</span>
+                <span class="title {{ Request::routeIs('dossiers*') || Request::routeIs('categories*') ? 'c-purple-500 text-decoration-underline' : '' }}" >Dossiers</span>
                 <span class="arrow">
                     <i class="ti-angle-right"></i>
                 </span>
@@ -168,6 +168,26 @@
                 </li>
             </ul>
         </li>
+
+        <li class="nav-item dropdown">
+                    <a class="dropdown-toggle" href="javascript:void(0);">
+                        <span class="icon-holder">
+                            <i class="c-red-500 ti-money"></i>
+                        </span>
+                        <span class="title">Caisse</span>
+                        <span class="arrow">
+                            <i class="ti-angle-right"></i>
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li class="nav-item">
+                            <a class='sidebar-link' href="{{ route('reglements.index') }}">
+
+                                <span class="title">Règlements</span>
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
         <li class="nav-item dropdown">
             <a class="dropdown-toggle" href="javascript:void(0);">
