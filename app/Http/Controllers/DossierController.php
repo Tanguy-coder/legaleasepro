@@ -89,7 +89,7 @@ class DossierController extends Controller
         $dossier->date_archivage = now();
         $dossier->save();
 
-        return response()->json('ok');
+        return redirect()->route('dossiers', 'Dossier archivé avec succès');
     }
 
     public function archives()

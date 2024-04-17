@@ -112,7 +112,7 @@ Détails du dossier
                                 <div class="mt-4">
                                     @for($i=0;$i<count($trait);$i++) <a class="btn  btn-sm mb-2 @if ($trait[$i]->rang <= $dossier->etape) btn-success @else btn-primary @endif"
                                         href="" onclick="confirmer(event, '{{ route('traitement.create',[$trait[$i]->type, $dossier->id,$trait[$i]->rang,$trait[$i]->id]) }}','Êtes-vous sûr de passer à cette étape?', 'warning')">
-                                        {{$trait[$i]->libelle}}
+                                        {{$trait[$i]->rang.'- '.$trait[$i]->libelle}}
                                         </a>
                                     @endfor
                                 </div>

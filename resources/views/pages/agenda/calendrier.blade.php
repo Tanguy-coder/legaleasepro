@@ -57,26 +57,16 @@ Calendrier
             droppable: true, // this allows things to be dropped onto the calendar
             dayMaxEvents: true, // allow "more" link when too many events
             events: [
-
-            @foreach($rdvs as $rdv)
-            {
-            title: "{{ $rdv->objet }}",
-            start: "{{ $rdv->date }}",
-            classNames: ['fc-state-default','fc-state-default','.fc-button','fc-state-active'],
-            },
-            @endforeach
-
+                @foreach($rdvs as $rdv)
+                {
+                title: "{{ $rdv->objet }}",
+                start: "{{ $rdv->date }}",
+                classNames: ['fc-state-default','fc-state-default','.fc-button','fc-state-active'],
+                },
+                @endforeach
             ],
             eventClick: function (el) {
-                el.jsEvent.preventDefault();
-                $("#showEventModal").modal('show');
-                $("#showEventModal").on('shown.bs.modal', function (e) {
-                    $('#loading_zone').hide();
-                    $('#target_zone').show();
-                });
-                $("#target_zone").load(decodeURIComponent( el.event.id));
-
-                console.log($("#target_zone"));
+                
             },
 
         });

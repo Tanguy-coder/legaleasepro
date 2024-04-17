@@ -49,14 +49,14 @@
             </a>
             <ul class="dropdown-menu">
                <li class="nav-item">
-                    <a class='sidebar-link' href="/clients/create">
+                    <a class='sidebar-link' href="{{ route('clients.create') }}">
 
                         <span class="title">Nouveau client</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="/clients">
+                    <a class='sidebar-link' href="{{ route('clients.index') }}">
 
                         <span class="title">Liste des clients</span>
                     </a>
@@ -64,7 +64,7 @@
             </ul>
         </li>
 
-        <li class="nav-item dropdown">
+        <li class="nav-item dropdown {{ Request::routeIs('dossiers*') || Request::routeIs('categories*') ? 'active' : '' }}">
             <a class="dropdown-toggle dro" href="javascript:void(0);">
                 <span class="icon-holder">
                     <i class="c-blue-500 ti-calendar"></i>
@@ -76,14 +76,14 @@
             </a>
             <ul class="dropdown-menu">
                 <li class="nav-item">
-                    <a class='sidebar-link' href="/calendrier">
+                    <a class='sidebar-link' href="{{ route('calendrier') }}">
 
                         <span class="title">Calendrier</span>
                     </a>
                 </li>
 
                 <li class="nav-item">
-                    <a class='sidebar-link' href="/rdvs">
+                    <a class='sidebar-link' href="{{ route('rdvs.index') }}">
 
                         <span class="title">Rendez-vous</span>
                     </a>
@@ -99,34 +99,36 @@
             </ul>
         </li>
 
-        <li class="nav-item dropdown active">
+        <li class="nav-item dropdown {{ Request::routeIs('dossiers*') || Request::routeIs('categories*') ? 'active' : '' }}">
             <a class="dropdown-toggle" href="javascript:void(0);">
                 <span class="icon-holder">
                     <i class="c-yellow-900 ti-folder"></i>
                 </span>
-                <span class="title {{ Request::routeIs('dossiers*') || Request::routeIs('categories*') ? 'c-purple-500 text-decoration-underline' : '' }}" >Dossiers</span>
+                <span
+                    class="title {{ Request::routeIs('dossiers*') || Request::routeIs('categories*') ? 'c-purple-500 text-decoration-underline' : '' }}">Dossiers</span>
                 <span class="arrow">
                     <i class="ti-angle-right"></i>
                 </span>
             </a>
-            <ul class="dropdown-menu">
-                <li class="nav-item">
+            <ul class="dropdown-menu"
+                style="{{ Request::routeIs('dossiers*') || Request::routeIs('categories*') || Request::routeIs('assi*') ? 'display: block;' : '' }}">
+                <li class="nav-item {{ Request::routeIs('dossiers*') ? 'active' : '' }}">
                     <a class='sidebar-link' href="{{ route('dossiers') }}">
                         <span class="title">Voir les dossiers</span>
                     </a>
                 </li>
 
-                <li class="nav-item">
+                <li class="nav-item {{ Request::routeIs('categories*') ? 'active' : '' }}">
                     <a class='sidebar-link' href="{{ route('categories.index') }}">
                         <span class="title">Catégorie dossiers</span>
                     </a>
                 </li>
 
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a class='sidebar-link' href="{{ route('traitement') }}">
                         <span class="title">Traitements</span>
                     </a>
-                </li>
+                </li> --}}
             </ul>
         </li>
 
@@ -170,24 +172,24 @@
         </li>
 
         <li class="nav-item dropdown">
-                    <a class="dropdown-toggle" href="javascript:void(0);">
-                        <span class="icon-holder">
-                            <i class="c-red-500 ti-money"></i>
-                        </span>
-                        <span class="title">Caisse</span>
-                        <span class="arrow">
-                            <i class="ti-angle-right"></i>
-                        </span>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item">
-                            <a class='sidebar-link' href="{{ route('reglements.index') }}">
+            <a class="dropdown-toggle" href="javascript:void(0);">
+                <span class="icon-holder">
+                    <i class="c-red-500 ti-money"></i>
+                </span>
+                <span class="title">Caisse</span>
+                <span class="arrow">
+                    <i class="ti-angle-right"></i>
+                </span>
+            </a>
+            <ul class="dropdown-menu">
+                <li class="nav-item">
+                    <a class='sidebar-link' href="{{ route('reglements.index') }}">
 
-                                <span class="title">Règlements</span>
-                            </a>
-                        </li>
-                    </ul>
+                        <span class="title">Règlements</span>
+                    </a>
                 </li>
+            </ul>
+        </li>
 
         <li class="nav-item dropdown">
             <a class="dropdown-toggle" href="javascript:void(0);">

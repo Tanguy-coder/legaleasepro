@@ -1,8 +1,8 @@
 <div class="header navbar mb-5">
     <div class="header-container">
         <ul class="nav-left">
-            <li>
-                <a id='sidebar-toggle' class="sidebar-toggle" href="javascript:void(0);">
+            <li class="active">
+                <a id='sidebar-toggle' class="sidebar-toggle active" href="javascript:void(0);">
                     <i class="ti-menu"></i>
                 </a>
             </li>
@@ -16,9 +16,13 @@
                 <input class="form-control" type="text" placeholder="Search...">
             </li>
 
-            {{-- <li class="text-end">
-                <a href="{{route('docs')}}">Docs</a>
-            </li> --}}
+            <li class="text-end">
+                <a href="">
+                    <i class="fa fa-calendar text-primary" aria-hidden="true"></i>
+                    <span class="counter text-danger">3</span>
+                </a>
+            </li>
+            
             @guest
             @else
             <li class="text-end">
@@ -35,6 +39,10 @@
                     <div class="peer mr-2">
                         <span class="fsz-sm c-grey-900 text-uppercase fw-bold">&#128525;</span>
                     </div>
+
+                    {{-- <div class="peer float-end">
+                        <span class="fsz-sm c-grey-900 text-uppercase fw-bold"><i class="fa fa-calendar" aria-hidden="true"></i></span>
+                    </div> --}}
 
                 </a>
             </li>

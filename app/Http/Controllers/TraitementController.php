@@ -34,7 +34,7 @@ class TraitementController extends Controller
      */
     public function store(Request $request){
         // dd($request->all());
-        
+
         //Mise à jour de l'étape du dossier
         $dossier = Dossier::findOrFail($request->dossier_id);
         if ($dossier->etape <= $request->rang) {
@@ -70,7 +70,7 @@ class TraitementController extends Controller
         if (!!$request->file) {
 
             $ext = $request->file('file')->getClientOriginalExtension();
-            $url = 'Traiements/'. $filename . '/preuve.' . $ext;
+            $url = 'preuve.' . $ext;
         }
             $store = $traitement->update([
                 "libelle" => $request->libelle,
@@ -92,9 +92,9 @@ class TraitementController extends Controller
 
 
         if ((!!$request->file ) && !!$store) {
-            $request->file->storeAs('Traitements/'.$client_folder.'/' . $filename, 'preuve.' . $ext, 'public');
+            $request->file->storeAs('Traitements/'.$client_folder.'/' . $filename, $url . $ext, 'public');
         }
-        return redirect()->route('categories.index')->with('success', 'Traitement Enrégistré avec succès');
+        return redirect()->route('dossiers.show', $dossier->id)->with('success', 'Traitement Enrégistré avec succès');
     }
 
     /**

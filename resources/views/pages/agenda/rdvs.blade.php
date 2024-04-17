@@ -26,7 +26,7 @@
                         @foreach ($rdvs as  $rdv)
                         <tr>
                             <td>{{ $rdv->client->nom .' '.$rdv->client->nom}}</td>
-                            <td>{{ $rdv->user_id }}</td>
+                            <td>{{ $rdv->user->name }}</td>
                             <td>{{ $rdv->objet }}</td>
                             <td>{{ $rdv->date }}</td>
                             <td>{{ $rdv->commentaire }}</td>

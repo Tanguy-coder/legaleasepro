@@ -49,6 +49,8 @@ class RdvController extends Controller
         return view('pages.agenda.calendrier', compact('rdvs'));
     }
 
+    
+
     /**
      * Remove the specified resource from storage.
      */
