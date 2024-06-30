@@ -13,6 +13,8 @@
     <link rel="stylesheet" href="{{ asset('css/select2.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
     <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/index-BE-xmzq3.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/index-DV025laN.css') }}">
 
 
     @yield('extra-css')
@@ -103,8 +105,8 @@
         </div>
     </div>
 
-    @vite(['public/assets/styles/index.scss', 'public/assets/scripts/index.js'])
-
+    {{-- @vite(['public/assets/styles/index.scss', 'public/assets/scripts/index.js']) --}}
+    <script src="{{ asset('build/assets/index-DRBa4HQm.js') }}"></script>
     <!-- Scripts -->
     <script src="{{ asset('js/jquery.slim.min.js') }}"></script>
     <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
@@ -125,7 +127,7 @@
     $(document).ready(function() {
     var table = $('#example').DataTable( {
     lengthChange: false,
-    buttons: [ 'copy', 'excel','csv', 'pdf','print', 'colvis', ]
+    //
     } );
 
     table.buttons().container()

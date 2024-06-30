@@ -98,12 +98,12 @@ Accueil
                 <div class="bd bgc-white p-20">
                     <div class="layers">
                         <!-- Widget Title -->
-                        <div class="layer w-100 mB-20">
+                        {{-- <div class="layer w-100 mB-20">
                             <h6 class="lh-1">Weather</h6>
-                        </div>
+                        </div> --}}
 
                         <!-- Today Weather -->
-                        <div class="layer w-100">
+                        {{-- <div class="layer w-100">
                             <div class="peers ai-c jc-sb fxw-nw">
                                 <div class="peer peer-greed">
                                     <div class="layers">
@@ -136,10 +136,10 @@ Accueil
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                         <!-- Today Weather Extended -->
-                        <div class="layer w-100 mY-30">
+                        {{-- <div class="layer w-100 mY-30">
                             <div class="layers bdB">
                                 <div class="layer w-100 bdT pY-5">
                                     <div class="peers ai-c jc-sb fxw-nw">
@@ -172,10 +172,10 @@ Accueil
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
 
                         <!-- Week Forecast -->
-                        <div class="layer w-100">
+                        {{-- <div class="layer w-100">
                             <div class="peers peers-greed ai-fs ta-c">
                                 <div class="peer">
                                     <h6 class="mB-10">MON</h6>
@@ -213,7 +213,9 @@ Accueil
                                     <span class="d-b fw-600">32<sup>°F</sup></span>
                                 </div>
                             </div>
-                        </div>
+                        </div> --}}
+
+                        <img src="{{ asset('assets/images/banner.jpg') }}" width="1200" height="500" alt="" />
                     </div>
                 </div>
             </div>

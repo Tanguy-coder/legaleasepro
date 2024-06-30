@@ -66,7 +66,8 @@ class TraitementController extends Controller
         // dd($traitement);
         $store='';
         $url = '';
-        $filename = strtolower($request->libelle);
+        $filename = str_replace(' ', '-', strtolower($request->libelle));
+        //Si c'est une image
         if (!!$request->file) {
 
             $ext = $request->file('file')->getClientOriginalExtension();
@@ -92,7 +93,7 @@ class TraitementController extends Controller
 
 
         if ((!!$request->file ) && !!$store) {
-            $request->file->storeAs('Traitements/'.$client_folder.'/' . $filename, $url . $ext, 'public');
+            $request->file->storeAs('Traitements/'.$client_folder.'/' . $filename, $url, 'public');
         }
         return redirect()->route('dossiers.show', $dossier->id)->with('success', 'Traitement Enrégistré avec succès');
     }

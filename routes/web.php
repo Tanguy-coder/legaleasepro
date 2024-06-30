@@ -13,6 +13,7 @@ use App\Http\Controllers\ReglementController;
 use App\Http\Controllers\TraitementController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VersionController;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -27,6 +28,19 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::get('/', [HomeController::class,'index']);
+
+Route::get('/clear-cache', function () {
+    $exitCode = Artisan::call('config:cache');
+    return 'DONE'; //Return anything
+});
+
+Route::get('/storage', function () {
+    $exitCode = Artisan::call('storage:link');
+    return 'DONE'; //Return anything
+});
+
+
+
 
 //administration
 

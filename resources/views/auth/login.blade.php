@@ -7,7 +7,9 @@
     <title>Se connecter</title>
     <link rel="stylesheet" href="{{ asset('css/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/animate.css') }}">
-        <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/custom.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/index-BE-xmzq3.css') }}">
+    <link rel="stylesheet" href="{{ asset('build/assets/index-DV025laN.css') }}">
 </head>
 
 <body class="app animated fadeInUp">
@@ -51,5 +53,6 @@
         </div>
     </div>
 </body>
-@vite(['public/assets/styles/index.scss', 'public/assets/scripts/index.js'])
+{{-- @vite(['public/assets/styles/index.scss', 'public/assets/scripts/index.js']) --}}
+<script src="{{ asset('build/assets/index-DRBa4HQm.js') }}"></script>
 </html>

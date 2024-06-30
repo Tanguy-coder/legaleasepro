@@ -5,8 +5,8 @@ export default defineConfig({
     plugins: [
         laravel({
             input: [
-                'resources/css/app.css',
-                'resources/js/app.js',
+                "public/assets/styles/index.scss",
+                "public/assets/scripts/index.js",
             ],
             refresh: true,
         }),

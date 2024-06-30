@@ -17,12 +17,12 @@
             </li>
 
             <li class="text-end">
-                <a href="">
+                <a href="{{ route('calendrier') }}">
                     <i class="fa fa-calendar text-primary" aria-hidden="true"></i>
-                    <span class="counter text-danger">3</span>
+                    <span class="counter text-danger">{{ App\Models\Rdv::where('deja',0)->count() }}</span>
                 </a>
             </li>
-            
+
             @guest
             @else
             <li class="text-end">
