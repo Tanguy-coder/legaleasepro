@@ -5,7 +5,7 @@ Calendrier
 @endsection
 
 @section('extra-css')
-{{-- <link rel="stylesheet" href="{{ asset('css/fullcalendar/bootstrap.min.css') }}"> --}}
+<link rel="stylesheet" href="{{ asset('css/fullcalendar/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('css/fullcalendar/main.css') }}">
 <link rel="stylesheet" href="{{ asset('css/fullcalendar/all.min.css') }}"/>
 <link href='{{ asset('css/fullcalendar/all.css') }}' rel='stylesheet'>
@@ -62,11 +62,17 @@ Calendrier
                 title: "{{ $rdv->objet }}",
                 start: "{{ $rdv->date }}",
                 classNames: ['fc-state-default','fc-state-default','.fc-button','fc-state-active'],
+                description: "Avec -{{ $rdv->client->nom }} {{ $rdv->client->prenom }}",
+                url: "{{ route('rdvs.index') }}",
+                extendedProps: {
+                    lieu: 'Salle de conférence A',
+                    organisateur: 'John Doe'
+                }
                 },
                 @endforeach
             ],
             eventClick: function (el) {
-                
+                // alert(el)
             },
 
         });

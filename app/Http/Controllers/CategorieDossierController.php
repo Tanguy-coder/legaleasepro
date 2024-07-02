@@ -87,6 +87,17 @@ class CategorieDossierController extends Controller
         return redirect()->route('assigner', $request->categorie_dossier_id)->with('success','Traitement assigné avec succès');
     }
 
+    public function update(Request $request, $id)
+    {
+        $categorie = CategorieDossier::find($id);
+        $categorie->update([
+            'libelle' => $request->libelle,
+            'duree_conservation' => $request->duree_conservation
+        ]);
+
+        return back()->with('success','Catégorie mis à jour avec succès');
+    }
+
     public function delete($id)
     {
         CategorieTraitement::where('traitement_id', $id)->delete();

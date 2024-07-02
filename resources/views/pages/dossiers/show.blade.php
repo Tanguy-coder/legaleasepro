@@ -53,15 +53,34 @@ Détails du dossier
                     <div class="card-header">
                         <p class=""> Description du dossier : {!! $dossier->description !!}</p>
                     </div>
+                    @php
+                            $date_echeance = new DateTime($dossier->echeance);
+                            $now = new DateTime();
+                            $diff = $now->diff($date_echeance);
+                            $jours = $diff->days;
+                            @endphp
                     <div class="card-header">
                         <div class="row">
                             <div class="col-6">
-                                <li class="text-start"> Montant dossier : {{number_format($dossier->montant,0 ,'.', ' ')}} XOF</>
-                                <li class="text-start"> Reste à payer : {{number_format($dossier->reste,0 ,'.', ' ')}} XOF</>
-                                <li class="text-start"> Echéance : {{ Carbon\Carbon::parse($dossier->echeance)->format('d M, Y') }}</>
+                                <li class="text-start"> Montant dossier : {{number_format($dossier->montant,0 ,'.', ' ')}} XOF</li>
+                                <li class="text-start"> Reste à payer : {{number_format($dossier->reste,0 ,'.', ' ')}} XOF</li>
+                                <li class="text-start">@if ($dossier->reste > 0)
+                                    Echéance : {{ Carbon\Carbon::parse($dossier->echeance)->format('d M, Y') }}
+                                @else
+                                    <span class="text-success">Dossier soldé</span>
+                                @endif</li>
+                                @if ($dossier->reste > 0)
+                                <li class="text-start">@if (strtotime($dossier->echeance) < strtotime(date('Y-m-d')))
+                                    <span class="text-danger">Paiement échu depuis {{ $jours }} jours</span>
+                                @else
+                                @endif
+                                    <span class="text-success">Paiement arrive à échéance dans {{ $jours }} jours</span>
+                                @endif</li>
                             </div>
                             <div class="col-6">
-                                <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal1"
+                                <button type="button" class="btn btn-primary btn-sm float-end @if ($dossier->reste<=0)
+                                    disabled
+                                @endif" data-bs-toggle="modal" data-bs-target="#exampleModal1"
                                     title="Ajouter un document">
                                     Ajouter un règlement
                                 </button>
@@ -92,7 +111,7 @@ Détails du dossier
                                                 <div class="file-name">
                                                     {{ $document->designation }}
                                                     <br />
-                                                    <small>Créé le: {{ Carbon\Carbon::parse($document->created_ad)->format('d M, Y') }}</small>
+                                                    <small>Créé le: {{ Carbon\Carbon::parse($document->created_at)->format('d M, Y') }}</small>
                                                 </div>
                                             </a>
                                         </div>
@@ -110,11 +129,23 @@ Détails du dossier
                             <div class="p-20  text-center">
                                 <h6 class="c-grey-900">Étapes du dossier</h6>
                                 <div class="mt-4">
-                                    @for($i=0;$i<count($trait);$i++) <a class="btn  btn-sm mb-2 @if ($trait[$i]->rang <= $dossier->etape) btn-success @else btn-primary @endif"
-                                        href="" onclick="confirmer(event, '{{ route('traitement.create',[$trait[$i]->type, $dossier->id,$trait[$i]->rang,$trait[$i]->id]) }}','Êtes-vous sûr de passer à cette étape?', 'warning')">
-                                        {{$trait[$i]->rang.'- '.$trait[$i]->libelle}}
+                                    @for($i = 0; $i < count($trait); $i++)
+                                        @php
+                                            // Déterminer si l'étape actuelle est l'étape active
+                                            $isCurrentStep = ($trait[$i]->rang == $dossier->etape);
+                                            // Déterminer si l'étape actuelle doit être désactivée
+                                            $isDisabled = ($trait[$i]->rang < $dossier->etape);
+                                            // Déterminer la classe du bouton
+                                            $btnClass = $isCurrentStep ? 'btn-success' : ($isDisabled ? 'btn-secondary disabled' : 'btn-primary');
+                                        @endphp
+
+                                        <a class="btn btn-sm mb-2 {{ $btnClass }}"
+                                        href="{{ !$isDisabled ? route('traitement.create', [$trait[$i]->type, $dossier->id, $trait[$i]->rang, $trait[$i]->id]) : '#' }}"
+                                        onclick="{{ !$isDisabled ? "confirmer(event, '".route('traitement.create', [$trait[$i]->type, $dossier->id, $trait[$i]->rang, $trait[$i]->id])."', 'Êtes-vous sûr de passer à cette étape?', 'warning')" : 'return false;' }}">
+                                        {{ $trait[$i]->rang . '- ' . $trait[$i]->libelle }}
                                         </a>
                                     @endfor
+
                                 </div>
                             </div>
                         </div>

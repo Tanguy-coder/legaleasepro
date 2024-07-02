@@ -58,7 +58,7 @@ class DocumentController extends Controller
 
     public function download(Version $version)
     {
-        $filePath = public_path('storage/'.$version->repertoire.'/'.$version->file_name);
+        $filePath = public_path('storage/'.$version->repertoire.$version->file_name);
         return response()->download($filePath);
     }
 

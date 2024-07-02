@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class CategorieDossier extends Model
 {
     use HasFactory;
+
+    protected $guarded = ['id'];
     public function dossier(): HasMany
     {
         return $this->hasMany(Dossier::class);

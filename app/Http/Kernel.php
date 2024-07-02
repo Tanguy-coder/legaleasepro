@@ -64,5 +64,9 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
+        'admin' => 'App\Http\Middleware\Admin',
+        'subadmin' => 'App\Http\Middleware\SubAdmin',
+        'secretaire' => 'App\Http\Middleware\Secretaire',
+        'comptable' => 'App\Http\Middleware\Comptable',
     ];
 }

@@ -45,11 +45,11 @@ class RdvController extends Controller
 
     public function calendrier()
     {
-        $rdvs = Rdv::where('deja',0)->orderBy('date', 'DESC')->get();
+        $rdvs = Rdv::with('client')->where('deja',0)->orderBy('date', 'DESC')->get();
         return view('pages.agenda.calendrier', compact('rdvs'));
     }
 
-    
+
 
     /**
      * Remove the specified resource from storage.
