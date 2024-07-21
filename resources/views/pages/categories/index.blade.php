@@ -29,7 +29,7 @@ Liste des clients
                                             <td>{{ $item->libelle }} </td>
                                             <td>{{ $item->duree_conservation }} ans</td>
                                             <td>
-                                                <a href="{{ route('assigner',$item->id) }}" class="btn btn-success btn-sm"> <i class="fa fa-check" aria-hidden="true"></i> </a>
+                                                <a href="{{ route('assigner',$item->id) }}" class="btn btn-success btn-sm"> <i class="fa fa-check" aria-hidden="true" title="Associer traitements à le catégorie"></i> </a>
                                                 <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#exampleModal-{{ $loop->index + 1}}"
                                                     title="Ajouter une catégorie">
                                                     <i class="fa fa-edit" aria-hidden="true"></i>
@@ -111,7 +111,7 @@ Liste des clients
                                 </table>
                                 <div class="card-header">
                                     <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal1"
-                                        title="Assigner un traitement">
+                                        title="Ajouter un traitement">
                                         <i class="fa fa-plus" aria-hidden="true"></i>
                                     </button>
                                 </div>

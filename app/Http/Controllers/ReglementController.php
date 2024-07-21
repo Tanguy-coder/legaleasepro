@@ -24,6 +24,7 @@ class ReglementController extends Controller
 
         $store = Reglement::create([
             'montant' => $request->montant,
+            'procedure' => $request->procedure,
             'date_reglement' => $request->date,
             'type' => $request->type,
             'dossier_id' => $dossier->id,

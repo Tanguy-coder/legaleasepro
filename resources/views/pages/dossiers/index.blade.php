@@ -55,7 +55,7 @@ Liste des dossiers
                 </div>
                 <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown" >
 
-                    <div class="row" id="dossiers_liste" >
+                    <div class="row ml-12" id="dossiers_liste" >
                         <p class="text-center mt-5">Choisir le client et les informations apparaitront ici</p>
                     </div>
 
@@ -84,8 +84,12 @@ Liste des dossiers
                 // data: { client_id: client_id },
                 success: function (data) {
                     var productHtml= '';
+                    productHtml+='<div class="mt-3">'
+                productHtml += '<a class="btn btn-primary btn-xs float-end" href="/dossier/'+ client_id +'/create">créer un nouveau dossier</a>';
+                productHtml+='</div>'
+
                 data.forEach(function (dossier) {
-                productHtml += '<div class="col-md-2 dossier">';
+                productHtml += '<div class="col-md-2 dossier ml-0">';
                     productHtml += '<a href="/dossiers/' + dossier.id + '"> ';
 
                     productHtml += '<div>';
@@ -95,7 +99,9 @@ Liste des dossiers
                             productHtml += '</svg>';
                         productHtml += '</div>';
                     productHtml += '<div class="file-name">';
-                        productHtml += dossier.categorie;
+                        productHtml += '<small>libellé : '+ dossier.libelle +'</small>';
+                    productHtml += '<br/>';
+                    productHtml += '<small>catégorie : '+ dossier.categorie +'</small>';
                     productHtml += '<br/>';
                         productHtml += '<small>créé le: '+ dossier.cree +'</small>';
                         productHtml += '<br />';

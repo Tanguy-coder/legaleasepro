@@ -16,7 +16,7 @@
                     </li>
                     <li class="list-group-item-action list-group-item d-flex justify-content-between align-items-center">
                         NATIONALITE :
-                        <span >{{ $client->nationalite->nom }}</span>
+                        <span >{{ $client->nationalite }}</span>
                     </li>
                     <li class="list-group-item-action list-group-item d-flex justify-content-between align-items-center">
                         CONTACT :

@@ -17,6 +17,8 @@ class DossierResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'libelle' => $this->libelle,
+            'maitre' => $this->en_charge,
             'montant' => $this->montant,
             'reste' => $this->reste,
             'etape' => $this->etape,
@@ -26,7 +28,7 @@ class DossierResource extends JsonResource
             'echeance' => Carbon::parse($this->echeance)->format('d M, Y'),
             'duree_reste' => $this->duree_reste,
             'date_archivage' => Carbon::parse($this->date_archivage)->format('d M, Y'),
-            'cree' => Carbon::parse($this->created_at)->format('d M, Y') ,
+            'cree' => Carbon::parse($this->date_entree)->format('d M, Y') ,
         ];
     }
 }

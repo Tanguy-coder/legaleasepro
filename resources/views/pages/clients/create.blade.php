@@ -28,6 +28,14 @@ Nouveau client
                     </div>
 
                     <div class="mb-3 col-md-4">
+                        <label class="form-label" for="nationalite">Nationalité</label>
+                        <input type="text" class="form-control" required name="nationalite" id="nationalite" placeholder="Exple : Togolaise">
+                        <div class="invalid-feedback">
+                            veuillez renseigner la nationalité
+                        </div>
+                    </div>
+
+                    {{-- <div class="mb-3 col-md-4">
                         <label class="form-label" for="inputState">Nationalité</label>
                         <select id="nationalite" class="form-control" required name="nationalite">
                             <option selected></option>
@@ -35,7 +43,7 @@ Nouveau client
                                 <option value="{{ $nationalite->id }}">{{ $nationalite->nom }}</option>
                             @endforeach
                         </select>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="row">
                     <div class="mb-3 col-md-4">

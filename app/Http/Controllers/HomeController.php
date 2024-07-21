@@ -11,6 +11,7 @@ class HomeController extends Controller
 {
     public function index()
     {
+       
         $clients = Client::all();
         $encours = Dossier::where('date_archivage', null)->get();
         $archives = Dossier::where('date_archivage','!=', null)->get();

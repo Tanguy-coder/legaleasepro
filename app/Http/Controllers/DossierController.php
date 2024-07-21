@@ -35,6 +35,7 @@ class DossierController extends Controller
         // dd($categorie);
 
          $store = Dossier::create([
+            'libelle' => $request->libelle,
             'montant' => $request->montant,
             'reste' => $request->montant,
             'etape' => 1,
@@ -43,7 +44,9 @@ class DossierController extends Controller
             'categorie_dossier_id' => $categorie->id,
             'echeance' => $request->echeance,
             'duree_reste' => $categorie->duree_conservation,
-            'date_archivage' => null
+            'date_entree' => $request->date_entree? $request->date_entree : now(),
+            'en_charge' => $request->en_charge,
+            'date_archivage' => null,
         ]);
 
         return redirect()->route('dossiers')->with('success','Dossier créé avec succès');

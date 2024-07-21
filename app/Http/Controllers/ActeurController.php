@@ -57,11 +57,15 @@ class ActeurController extends Controller
             ]
         );
 
-        if (($request->file != null) && $store) {
+        if ($store) {
             DB::table('acteur_dossier')->insert([
                 'dossier_id' => $request->dossier_id,
                 'acteur_id' => $store->id,
                 'role' => $request->role]);
+        }
+
+        if (($request->file != null) && $store) {
+
             $fichier = $request->file->storeAs('Documents/' . $filename, 'carte.' . $ext, 'public');
         }
         return redirect()->route('dossiers.show',$request->dossier_id)->with('success', 'Acteur Enrégistré avec succès');

@@ -97,6 +97,7 @@
                         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endif
+                <br>
                 @yield('content')
             </main>
 
@@ -150,12 +151,12 @@
             event.preventDefault();
             Swal.fire({
                 title: title,
-                text: "Vous ne pourrez pas revenir en arrière!",
+                text: "Vous ne pourrez peut-être pas revenir en arrière!",
                 icon: icon,
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
-                confirmButtonText: 'Oui, passer!',
+                confirmButtonText: 'Oui!',
                 cancelButtonText: 'Annuler'
             }).then((result) => {
                 if (result.isConfirmed) {

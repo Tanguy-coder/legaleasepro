@@ -50,7 +50,7 @@ class ClientController extends Controller
             [
                 'nom' => $request->nom,
                 'prenom' => $request->prenom,
-                'nationalite_id' => $request->nationalite,
+                'nationalite' => $request->nationalite,
                 'numCarte' => $request->cni,
                 'contact' => $request->telephone,
                 'profession' => $request->profession,
@@ -106,7 +106,7 @@ class ClientController extends Controller
             [
                 'nom' => $request->nom,
                 'prenom' => $request->prenom,
-                'nationalite_id' => $request->nationalite,
+                'nationalite' => $request->nationalite,
                 'numCarte' => $request->cni,
                 'contact' => $request->telephone,
                 'profession' => $request->profession,

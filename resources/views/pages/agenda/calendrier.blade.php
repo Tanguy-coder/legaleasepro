@@ -11,7 +11,6 @@ Calendrier
 <link href='{{ asset('css/fullcalendar/all.css') }}' rel='stylesheet'>
 <link rel="stylesheet" href="{{ asset('css/fullcalendar/bootstrap-datetimepicker.css') }}" />
 <style>
-
     #calendar {
         background-color: #ffffff;
             background-image: none;
@@ -21,7 +20,12 @@ Calendrier
             text-shadow: none;
     }
 </style>
-
+<style>
+    .custom-event-title {
+        background-color: white; /* Couleur de fond que vous souhaitez */
+        color: black; /* Couleur du texte */
+    }
+</style>
 
 @endsection
 
@@ -30,6 +34,28 @@ Calendrier
     <div class="ibox-content">
         {{-- {{ dd($rdvs) }} --}}
         <div id='calendar'></div>
+    </div>
+</div>
+<!-- Modal pour les détails de l'événement -->
+<div class="modal fade" id="eventModal" tabindex="-1" role="dialog" aria-labelledby="eventModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="eventModalLabel">Détails de l'événement</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="eventDetails">
+                    <!-- Contenu des détails de l'événement ici -->
+                </div>
+            </div>
+            {{-- <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Fermer</button>
+            </div> --}}
+        </div>
     </div>
 </div>
 @endsection
@@ -58,22 +84,33 @@ Calendrier
             dayMaxEvents: true, // allow "more" link when too many events
             events: [
                 @foreach($rdvs as $rdv)
-                {
-                title: "{{ $rdv->objet }}",
-                start: "{{ $rdv->date }}",
-                classNames: ['fc-state-default','fc-state-default','.fc-button','fc-state-active'],
-                description: "Avec -{{ $rdv->client->nom }} {{ $rdv->client->prenom }}",
-                url: "{{ route('rdvs.index') }}",
-                extendedProps: {
-                    lieu: 'Salle de conférence A',
-                    organisateur: 'John Doe'
-                }
-                },
+                    {
+                        title: "{{ $rdv->objet }}",
+                        start: "{{ $rdv->date }}",
+                        classNames: ['custom-event-title'], // Utilisation de la classe personnalisée
+                        description: "Avec {{ $rdv->client->nom }} {{ $rdv->client->prenom }} pour {{ $rdv->commentaire }}",
+                        url: "{{ route('rdvs.index') }}",
+                        extendedProps: {
+                            lieu: 'Salle de conférence A',
+                            organisateur: 'John Doe'
+                        }
+                    },
                 @endforeach
             ],
-            eventClick: function (el) {
-                // alert(el)
-            },
+            eventClick: function (info) {
+                // Récupérer les détails de l'événement
+                var event = info.event;
+                var title = event.title;
+                var description = event.extendedProps.description;
+
+                // Afficher les détails dans le modal
+                $('#eventModal').modal('show');
+                $('#eventModalLabel').text(title);
+                $('#eventDetails').html('<p>' + description + '</p>');
+
+                // Empêcher le comportement par défaut (ouvrir un lien dans le navigateur)
+                info.jsEvent.preventDefault();
+            }
 
         });
 

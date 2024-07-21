@@ -49,6 +49,7 @@ Détails du dossier
 
                     </div>
                 </div>
+                <h4>Dossier : {{ $dossier->libelle }} Type dossier :{{ $dossier->categorieDossier->libelle }} Client : {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h4>
                 <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown">
                     <div class="card-header">
                         <p class=""> Description du dossier : {!! $dossier->description !!}</p>
@@ -88,7 +89,7 @@ Détails du dossier
                         </div>
                     </div>
                     <div class="card-header">
-                        <h6 class="text-center text-success">Documents du dossier : {{ $dossier->categorieDossier->libelle }} de {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h6>
+                        <h6 class="text-center text-success">Documents du dossier</h6>
                     </div>
                     <div class="card-header">
                         <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Ajouter un document">
@@ -135,17 +136,27 @@ Détails du dossier
                                             $isCurrentStep = ($trait[$i]->rang == $dossier->etape);
                                             // Déterminer si l'étape actuelle doit être désactivée
                                             $isDisabled = ($trait[$i]->rang < $dossier->etape);
+
                                             // Déterminer la classe du bouton
-                                            $btnClass = $isCurrentStep ? 'btn-success' : ($isDisabled ? 'btn-secondary disabled' : 'btn-primary');
+                                            if ($isCurrentStep) {
+                                                $btnClass = 'btn btn-success'; // Étape active
+                                            } elseif ($isDisabled) {
+                                                $btnClass = 'btn btn-secondary'; // Étape déjà passée
+                                            } else {
+                                                $btnClass = 'btn btn-primary'; // Étape à venir
+                                            }
+
+                                            // Déterminer l'URL et le onclick handler
+                                            $url = route('traitement.create', [$trait[$i]->type, $dossier->id, $trait[$i]->rang, $trait[$i]->id]);
+                                            $onclick = "confirmer(event, '{$url}', 'Êtes-vous sûr de passer à cette étape?', 'warning')";
                                         @endphp
 
-                                        <a class="btn btn-sm mb-2 {{ $btnClass }}"
-                                        href="{{ !$isDisabled ? route('traitement.create', [$trait[$i]->type, $dossier->id, $trait[$i]->rang, $trait[$i]->id]) : '#' }}"
-                                        onclick="{{ !$isDisabled ? "confirmer(event, '".route('traitement.create', [$trait[$i]->type, $dossier->id, $trait[$i]->rang, $trait[$i]->id])."', 'Êtes-vous sûr de passer à cette étape?', 'warning')" : 'return false;' }}">
+                                        <a class="{{ $btnClass }} btn-sm mb-2"
+                                        href="{{ $url }}"
+                                        onclick="{{ $onclick }}">
                                         {{ $trait[$i]->rang . '- ' . $trait[$i]->libelle }}
                                         </a>
                                     @endfor
-
                                 </div>
                             </div>
                         </div>
@@ -174,7 +185,11 @@ Détails du dossier
                     </div>
 
                     <div class="card-footer">
-                        <a href="{{ route('dossiers.archiver',$dossier->id) }}" class="btn btn-danger btn-sm float-start" title="Archiver">
+                        @php
+                             $url = route('dossiers.archiver',$dossier->id);
+                             $onclick = "confirmer(event, '{$url}', 'Êtes-vous sûr d\'archiver ce dossier?', 'warning')";
+                        @endphp
+                        <a href="{{ $url }}" onclick="{{ $onclick }}" class="btn btn-danger btn-sm float-start" title="Archiver">
                             <i class="fa fa-archive" aria-hidden="true"></i>
                         </a>
                     </div>
@@ -255,12 +270,28 @@ Détails du dossier
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label" for="inputState">Type de paiement</label>
+                            <label class="form-label" for="inputState">Mode de paiement</label>
                             <select id="type" class="form-control" required name="type">
                                 <option selected></option>
                                 <option value="1">Espèce</option>
                                 <option value="2">Mobile</option>
                                 <option value="3">Chèque</option>
+                            </select>
+                            <div class="invalid-feedback">
+                                veuillez choisir le type de paiement
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" for="inputState">Type règlemet</label>
+                            <select id="type" class="form-control" required name="procedure">
+                                <option selected></option>
+                                <option value="Frais de procédure">Frais de procédure</option>
+                                <option value="Débours">Débours</option>
+                                <option value="Frais de recouvrement">Frais de recouvrement</option>
+                                <option value="Fonoraire de diligence">Honoraire de diligence</option>
+                                <option value="Fonoraire de resultat">Honoraire de resultat</option>
+                                <option value="TVA">TVA</option>
                             </select>
                             <div class="invalid-feedback">
                                 veuillez choisir le type de paiement

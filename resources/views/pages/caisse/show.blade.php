@@ -14,9 +14,11 @@ Détails des règlements
                 <table id="example" class="table table-striped" style="width:100%">
                     <thead class="table-dark">
                         <tr class="text-center">
+                            <th scope="col">libelle</th>
                             <th scope="col">Montant</th>
-                            <th scope="col">Type</th>
+                            <th scope="col">Mode de règlement</th>
                             <th scope="col">Date du règlement</th>
+                            <th scope="col">Dossier</th>
                             {{-- <th scope="col">DETAILS</th> --}}
                         </tr>
                     </thead>
@@ -24,9 +26,11 @@ Détails des règlements
                     <tbody>
                         @foreach ($reglements as $reglement)
                         <tr>
+                            <td>{{ $reglement->procedure }}</td>
                             <td>{{number_format($reglement->montant,0 ,'.', ' ')}} XOF</td>
                             <td>{{ type($reglement->type) }}</td>
                             <td>{{ $reglement->date_reglement }}</td>
+                            <td>{{ $reglement->libelle }}</td>
                             {{-- <td>{{number_format($client->dossiers->sum('reste'),0 ,'.', ' ')}} XOF</td> --}}
 
                             {{-- <td>

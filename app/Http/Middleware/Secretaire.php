@@ -16,7 +16,7 @@ class Secretaire
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (Auth::user()->role_id == 3 or Auth::user()->role_id == 2 or Auth::user()->role_id == 1) {
+        if (Auth::user()->groupe_id == 3 or Auth::user()->groupe_id == 2 or Auth::user()->groupe_id == 1) {
             return $next($request);
         }
         return back()->with('danger', "Vous n'êtes pas autorisisé(e) à éffectuer cette action ");
