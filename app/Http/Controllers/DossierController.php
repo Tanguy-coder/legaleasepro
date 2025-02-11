@@ -27,13 +27,38 @@ class DossierController extends Controller
         return view('pages.dossiers.create', compact('client','datas'));
     }
 
-    public function store(Request $request)
+    public function edit(Dossier $dossier)
+    {
+        $datas = CategorieDossier::all();
+        return view('pages.dossiers.edit',compact(['dossier','datas']));
+    }
+
+    public function update(Request $request, Dossier $dossier)
     {
         // dd($request->all());
         $categorie = CategorieDossier::findOrFail($request->categorie_id);
 
-        // dd($categorie);
+            $store =$dossier->update([
+            'libelle' => $request->libelle,
+            'montant' => $request->montant,
+            'reste' => $request->montant,
+            'description' => $request->description,
+            'categorie_dossier_id' => $categorie->id,
+            'echeance' => $request->echeance,
+            'duree_reste' => $categorie->duree_conservation,
+            'date_entree' => $request->date_entree? $request->date_entree : now(),
+            'en_charge' => $request->en_charge,
+            'date_archivage' => null,
+        ]);
 
+        return redirect()->route('dossiers')->with('success','Dossier édité avec succès');
+    }
+
+    public function store(Request $request)
+    {
+        // dd($request->all());
+        $categorie = CategorieDossier::findOrFail($request->categorie_id);
+        // dd($categorie);
          $store = Dossier::create([
             'libelle' => $request->libelle,
             'montant' => $request->montant,

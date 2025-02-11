@@ -118,6 +118,12 @@
                     </a>
                 </li>
 
+                <li class="nav-item {{ Request::routeIs('renvoie*') ? 'active' : '' }}">
+                    <a class='sidebar-link' href="{{ route('renvoie.index') }}">
+                        <span class="title">Liste des renvois</span>
+                    </a>
+                </li>
+
                 <li class="nav-item {{ Request::routeIs('categories*') ? 'active' : '' }}">
                     <a class='sidebar-link' href="{{ route('categories.index') }}">
                         <span class="title">Catégorie dossiers</span>

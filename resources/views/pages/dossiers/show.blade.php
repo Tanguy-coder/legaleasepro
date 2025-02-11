@@ -49,7 +49,8 @@ Détails du dossier
 
                     </div>
                 </div>
-                <h4>Dossier : {{ $dossier->libelle }} Type dossier :{{ $dossier->categorieDossier->libelle }} Client : {{ $dossier->client->nom .' '.$dossier->client->prenom}}</h4>
+                <h5>Dossier : {{ $dossier->libelle }} Type dossier :{{ $dossier->categorieDossier->libelle }} Client : {{ $dossier->client->nom .' '.$dossier->client->prenom}} Pris en charge par : {{ $dossier->en_charge }}</h5>
+                <a href="{{ route('dossiers.edit',$dossier->id) }}" class="btn btn-success btn-sm float-end" title="Modifier le dossier"> <span class="fa fa-edit"></span> </a>
                 <div class="layer w-100 fxg-1 bgc-grey-200 scrollable pos-r animated fadeInDown">
                     <div class="card-header">
                         <p class=""> Description du dossier : {!! $dossier->description !!}</p>
@@ -82,7 +83,7 @@ Détails du dossier
                                 <button type="button" class="btn btn-primary btn-sm float-end @if ($dossier->reste<=0)
                                     disabled
                                 @endif" data-bs-toggle="modal" data-bs-target="#exampleModal1"
-                                    title="Ajouter un document">
+                                    title="Ajouter un règlement">
                                     Ajouter un règlement
                                 </button>
                             </div>
@@ -94,6 +95,10 @@ Détails du dossier
                     <div class="card-header">
                         <button type="button" class="btn btn-primary btn-sm float-end" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Ajouter un document">
                             <i class="fa fa-upload" aria-hidden="true"></i>
+                        </button>
+
+                        <button type="button" class="btn btn-primary btn-sm float-start" data-bs-toggle="modal" data-bs-target="#exampleModal2" title="Programmer un renvoi">
+                            <i class="fa fa-calendar" aria-hidden="true"></i>
                         </button>
                     </div>
 
@@ -240,6 +245,53 @@ Détails du dossier
     </div>
 </div>
 
+<div class="modal fade" id="exampleModal2" tabindex="-1" aria-labelledby="exampleModalLabel2" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Renseigner la date de renvoie du dossier</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mT-30">
+                    <form method="Post" action="{{ route('renvoie.store') }}" enctype="multipart/form-data" id="needs-validation3"
+                        novalidate>
+                        @csrf
+
+                            <div class="mb-3 ">
+                                <label class="form-label" for="date_renvoie">Date de renvoie du dossier</label>
+                                <input type="date" class="form-control" required name="date_renvoie" id="date_renvoie" placeholder="désignation">
+                                <div class="invalid-feedback">
+                                    veuillez renseigner la date de renvoie du dossier
+                                </div>
+                            </div>
+
+                            <div class="mb-3 ">
+                                <label class="form-label" for="heure_renvoie">Heure de renvoie du dossier</label>
+                                <input type="time" class="form-control" required name="heure_renvoie" id="heure_renvoie" placeholder="désignation">
+                                <div class="invalid-feedback">
+                                    veuillez renseigner la l'heure de renvoie du dossier
+                                </div>
+                            </div>
+                            <div class="mb-3 ">
+                                <label class="form-label" for="commentaire">Commentaire</label>
+                                <input type="text" class="form-control"  name="commentaire" id="commentaire" placeholder="commentaire">
+                                <div class="invalid-feedback">
+                                    Commentaire
+                                </div>
+                            </div>
+                            {{-- <input type="hidden" name="client_id" value="{{ $client->id }}"> --}}
+                            <input type="hidden" name="dossier_id" value="{{ $dossier->id }}">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+                <button type="submit" class="btn btn-primary">Appliquer</button>
+            </div></form>
+        </div>
+    </div>
+</div>
+
 <div class="modal fade" id="exampleModal1" tabindex="-1" aria-labelledby="exampleModalLabel1" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -346,6 +398,22 @@ Détails du dossier
             }, false);
             })();
 </script>
+<script>
+    // Example starter JavaScript for disabling form submissions if there are invalid fields
+            (function() {
+            'use strict';
 
+            window.addEventListener('load', function() {
+                var form = document.getElementById('needs-validation3');
+                form.addEventListener('submit', function(event) {
+                if (form.checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.classList.add('was-validated');
+                }, false);
+            }, false);
+            })();
+</script>
 
 @endsection

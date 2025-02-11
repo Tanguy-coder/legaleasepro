@@ -10,6 +10,7 @@ use App\Http\Controllers\EntretienController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\RdvController;
 use App\Http\Controllers\ReglementController;
+use App\Http\Controllers\RenvoieController;
 use App\Http\Controllers\TraitementController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\VersionController;
@@ -44,7 +45,7 @@ Route::get('/storage', function () {
 
 
 
-Route::middleware(['auth', ])->group(function () {
+Route::middleware(['auth'])->group(function () {
 
     //administration
     Route::middleware(['admin'])->group(function(){
@@ -73,6 +74,8 @@ Route::middleware(['auth', ])->group(function () {
         Route::get('/fetch/dossier/{client_id}', [DossierController::class, 'fetch']);
         Route::get('/client/dossier/search', [DossierController::class, 'search']);
         Route::get('/dossiers/{dossier}', [DossierController::class, 'show'])->name('dossiers.show');
+        Route::get('/dossiers/{dossier}/edit', [DossierController::class, 'edit'])->name('dossiers.edit');
+        Route::post('/dossiers/{dossier}/update', [DossierController::class, 'update'])->name('dossiers.update');
         Route::get('/dossiers/{dossier}/archiver', [DossierController::class, 'archiver'])->name('dossiers.archiver');
         Route::get('/archives', [DossierController::class, 'archives'])->name('dossiers.archives');
 
@@ -115,6 +118,9 @@ Route::middleware(['auth', ])->group(function () {
             //Règlement des montants des dossiers
         Route::resource('/reglements', ReglementController::class)->except('show');
         Route::get('/reglements/{client}', [ReglementController::class, 'show'])->name('reglements.show');
+
+        //Renvoie routes
+        Route::resource('renvoie',RenvoieController::class);
     });
 
 });
